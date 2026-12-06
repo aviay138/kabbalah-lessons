@@ -344,11 +344,7 @@ body:not(.hero-top) .htheme,body.app .htheme{display:none}
 html[data-size="1"]{font-size:112.5%}
 html[data-size="2"]{font-size:127%}
 html[data-calm="1"] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-.hero{height:240svh}
-.moment{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:2rem 1.2rem;pointer-events:none;opacity:0;isolation:isolate}
-.moment::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(96vw,52rem);height:80%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(3,22,58,.8) 0%,rgba(3,22,58,.55) 42%,rgba(3,22,58,0) 72%);filter:blur(8px)}
-.moment p{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,5.2vw,3.5rem);line-height:1.3;color:#fff;max-width:18em;opacity:0;text-shadow:0 2px 14px rgba(2,18,48,.95),0 0 3px rgba(2,18,48,.9)}
-.moment .enter{opacity:0;pointer-events:none;margin-top:.8rem}
+.hero{height:200svh}
 .arrive{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;opacity:0;pointer-events:none;gap:.5rem;padding:2rem 1.2rem 9vh}
 .arrive b{font-family:var(--logo);font-weight:400;font-size:clamp(5rem,20vw,10rem);line-height:1;color:var(--copper2)}
 .arrive span{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,3.4vw,1.5rem);color:var(--bone);max-width:20em;line-height:1.5}
@@ -424,7 +420,6 @@ html .bar .chip{padding:.35rem .45rem;font-size:.86rem}
       <h1>רזין</h1>
       <p class="tag">שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא,<br>מסודרים לפי נושאים</p>
     </div>
-    <div class="moment" id="moment"><p>בכל שיעור, הקלטה ברורה</p><p>וסיכום של מה שנאמר בו</p><p>והאתר זוכר איפה עצרתם</p><a class="enter" href="#/topics">כניסה לשיעורים</a></div>
     <div class="arrive" id="arrive"><b>רזין</b><span>שיעורי זוהר וקבלה מפי הרב אברהם גיא</span><em>הנושאים למטה</em></div>
     <div class="lower" id="lower">
       <div class="stats"><b id="cnt">0</b> שיעורים · <b id="tc">0</b> נושאים</div>
@@ -770,8 +765,7 @@ Promise.all([
 }).catch(e=>{console.error(e);view.innerHTML='<div class="empty">לא הצלחנו לטעון את השיעורים. נסו לרענן.</div>'});
 
 /* ================= hero ================= */
-const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),mo=$('#moment'),arv=$('#arrive'),ml=[...document.querySelectorAll('#moment p')],mb=$('#moment .enter');
-const MW=[[.2,.34],[.32,.46],[.44,.58]];
+const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),arv=$('#arrive');
 let target=0,P=0;
 function readScroll(){
   if(document.body.classList.contains('app')){target=0;document.body.classList.remove('hero-top');return}
@@ -786,9 +780,7 @@ function ui(p){
   const f=1-smooth(.03,.2,p);
   tb.style.opacity=f;tb.style.transform=`translateY(${(-50*(1-f)).toFixed(1)}px) scale(${(1+.1*(1-f)).toFixed(3)})`;
   lower.style.opacity=1-smooth(.02,.14,p);
-  const out=1-smooth(.78,.86,p);mo.style.opacity=out;arv.style.opacity=smooth(.84,.94,p);
-  ml.forEach((e,i)=>{const a=smooth(MW[i][0],MW[i][1],p);e.style.opacity=a;e.style.transform='translateY('+(16*(1-a)).toFixed(1)+'px)'});
-  const b=smooth(.58,.7,p)*out;mb.style.opacity=b;mb.style.pointerEvents=b>.5?'auto':'none';
+  arv.style.opacity=smooth(.8,.92,p);
 }
 const cv=$('#tunnel');
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
