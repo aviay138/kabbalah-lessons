@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aviay138.github.io/kabbalah-lessons/sitemap.xml

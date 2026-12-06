@@ -78,7 +78,7 @@ body.app .hero,body.app #homebits{display:none}
 main{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.4rem) 6rem;position:relative}
 body.app main{padding-top:5.6rem}
 .bar .sbox{position:relative;margin-inline-start:auto;flex:none}
-.bar .sbox input{width:min(15rem,38vw);background:var(--bg2);border:1px solid var(--line);color:var(--bone);font:inherit;font-size:.92rem;padding:.38rem .8rem;border-radius:3px}
+.bar .sbox input{width:min(9.5rem,30vw);background:var(--bg2);border:1px solid var(--line);color:var(--bone);font:inherit;font-size:.92rem;padding:.38rem .8rem;border-radius:3px}
 .bar .sbox input::placeholder{color:var(--mute)}
 .sres{position:fixed;top:3.4rem;inset-inline-start:max(1rem,calc((100vw - 1180px)/2 + 1rem));width:min(30rem,calc(100vw - 2rem));max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--line2);border-radius:4px;box-shadow:0 20px 50px rgba(20,70,120,.18);z-index:60;display:none}
 .sres.on{display:block}
@@ -339,6 +339,68 @@ html[data-theme=dark] .enter{color:#04202e}
 body:not(.hero-top) .htheme,body.app .htheme{display:none}
 .tabs .tt .sun{display:none}html[data-theme=dark] .tabs .tt .sun{display:block}html[data-theme=dark] .tabs .tt .moon{display:none}
 @media(max-width:820px){.bar .thm{display:none}}
+
+/* ===== v2: arches everywhere, display panel, accessibility, mobile ===== */
+html[data-size="1"]{font-size:112.5%}
+html[data-size="2"]{font-size:127%}
+html[data-calm="1"] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.hero{height:240svh}
+.moment{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:2rem 1.2rem;pointer-events:none;opacity:0;isolation:isolate}
+.moment::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(96vw,52rem);height:80%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(3,22,58,.8) 0%,rgba(3,22,58,.55) 42%,rgba(3,22,58,0) 72%);filter:blur(8px)}
+.moment p{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,5.2vw,3.5rem);line-height:1.3;color:#fff;max-width:18em;opacity:0;text-shadow:0 2px 14px rgba(2,18,48,.95),0 0 3px rgba(2,18,48,.9)}
+.moment .enter{opacity:0;pointer-events:none;margin-top:.8rem}
+.archdeco{position:absolute;inset-inline-end:0;top:0;width:15rem;height:12rem;pointer-events:none;z-index:0;opacity:.5;
+  background:linear-gradient(200deg,var(--copper),color-mix(in srgb,var(--copper) 45%,#3fd3e0));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Cg fill='none' stroke='%23000' stroke-width='5'%3E%3Cpath d='M10 160V90a90 90 0 0 1 180 0v70'/%3E%3Cpath d='M30 160V90a70 70 0 0 1 140 0v70'/%3E%3Cpath d='M50 160V90a50 50 0 0 1 100 0v70'/%3E%3Cpath d='M70 160V90a30 30 0 0 1 60 0v70'/%3E%3C/g%3E%3C/svg%3E") right bottom/contain no-repeat,linear-gradient(#000 45%,transparent 100%);-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Cg fill='none' stroke='%23000' stroke-width='5'%3E%3Cpath d='M10 160V90a90 90 0 0 1 180 0v70'/%3E%3Cpath d='M30 160V90a70 70 0 0 1 140 0v70'/%3E%3Cpath d='M50 160V90a50 50 0 0 1 100 0v70'/%3E%3Cpath d='M70 160V90a30 30 0 0 1 60 0v70'/%3E%3C/g%3E%3C/svg%3E") right bottom/contain no-repeat,linear-gradient(#000 45%,transparent 100%);mask-composite:intersect}
+.archdeco.big{width:min(19rem,55vw);height:15.2rem;opacity:.3}
+html[data-theme=dark] .archdeco{opacity:.38}
+@media(max-width:560px){.archdeco{width:9rem;height:7.2rem;opacity:.35}.archdeco.big{width:10rem;height:8rem;opacity:.2}}
+.ph,article.lh,.sec.hd{position:relative}
+.ph>*:not(.archdeco),article.lh>*:not(.archdeco),.sec.hd>*:not(.archdeco){position:relative;z-index:1}
+.ph{background:linear-gradient(to bottom,color-mix(in srgb,var(--copper) 10%,var(--paper)),transparent 85%);padding-inline:1.2rem;padding-bottom:2rem;overflow:hidden}
+article.lh{background:linear-gradient(to bottom,color-mix(in srgb,var(--copper) 8%,var(--paper)),transparent 22rem);padding-inline:1.2rem;margin-inline:-1.2rem}
+.card{position:relative;overflow:hidden}
+.card>*{position:relative;z-index:1}
+.card::after{content:"";display:block;position:absolute;z-index:0;inset-inline-end:7rem;top:50%;width:8rem;height:6.4rem;margin-top:-3.2rem;background:var(--copper);opacity:.13;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Cg fill='none' stroke='%23000' stroke-width='5'%3E%3Cpath d='M10 160V90a90 90 0 0 1 180 0v70'/%3E%3Cpath d='M30 160V90a70 70 0 0 1 140 0v70'/%3E%3Cpath d='M50 160V90a50 50 0 0 1 100 0v70'/%3E%3Cpath d='M70 160V90a30 30 0 0 1 60 0v70'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Cg fill='none' stroke='%23000' stroke-width='5'%3E%3Cpath d='M10 160V90a90 90 0 0 1 180 0v70'/%3E%3Cpath d='M30 160V90a70 70 0 0 1 140 0v70'/%3E%3Cpath d='M50 160V90a50 50 0 0 1 100 0v70'/%3E%3Cpath d='M70 160V90a30 30 0 0 1 60 0v70'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;transition:opacity .3s}
+.card:hover::after{opacity:.3}
+.abbr,abbr.g{text-decoration:underline dotted;text-decoration-color:var(--copper);text-underline-offset:.28em;cursor:help}
+#gtip{position:fixed;z-index:90;max-width:min(20rem,calc(100vw - 1.6rem));background:var(--bone);color:var(--bg);padding:.7rem .9rem;font-size:.95rem;line-height:1.6;box-shadow:0 12px 30px rgba(6,38,58,.35);display:none}
+#gtip b{font-family:var(--serif);font-weight:800}
+.dpanel{position:fixed;z-index:80;top:3.5rem;inset-inline-start:.8rem;width:min(19.5rem,calc(100vw - 1.6rem));background:var(--paper);color:var(--bone);border:1px solid var(--line2);box-shadow:0 20px 50px rgba(6,38,58,.28);padding:1rem 1.1rem 1.15rem;display:none}
+.dpanel.on{display:block}
+.dpanel h6{font-family:var(--serif);font-size:1.1rem;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.dpanel h6 button{font-size:1.5rem;line-height:1;color:var(--mute);padding:0 .3rem}
+.dpanel .row{margin-top:1rem}.dpanel .row>b{display:block;font-size:.85rem;color:var(--mute);margin-bottom:.4rem;font-weight:600}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{flex:1;padding:.55rem .3rem;font-weight:600;color:var(--mute);border-inline-start:1px solid var(--line2);line-height:1.2}
+.seg button:first-child{border:0}.seg button.on{background:var(--copper);color:var(--onc)}
+.dpanel small{display:block;color:var(--mute);font-size:.8rem;margin-top:.4rem;line-height:1.5}
+.thm .aa{font-family:var(--serif);font-weight:800;font-size:1.05rem;line-height:1}
+.bar .chip.plain::before{display:none}
+.bar .chip.plain{margin-inline-start:.4rem}
+.xtra{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}.xtra .mark{margin-top:0}
+.mark.on{color:var(--onc);background:var(--copper);border-color:var(--copper)}
+.abt h3{font-family:var(--serif);font-weight:800;font-size:1.45rem;margin:2.2rem 0 .5rem;color:var(--copper2)}
+.abt p,.abt li{max-width:40em}
+.abt a{color:var(--copper2);font-weight:600}
+.gl{display:grid;gap:0;margin-top:1.4rem;border-top:2px solid var(--bone)}
+.gl div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.9rem .2rem;border-bottom:1px solid var(--line)}
+.gl b{font-family:var(--serif);font-weight:800;font-size:1.25rem;color:var(--copper2)}
+footer a{color:var(--copper2);text-decoration:none;font-size:.95rem;margin:0 .5rem;font-family:var(--sans);border-bottom:1px solid var(--line2)}
+.fl{margin-top:.9rem}
+html .bar .chip{padding:.35rem .45rem;font-size:.86rem}
+@media(max-width:820px){
+ .bar{display:none!important}
+ body.app main{padding-top:1.4rem}
+ .tabs a{padding:.4rem 0 .35rem;font-size:.74rem}
+ .tabs svg{width:1.3rem;height:1.3rem}
+ .dpanel{top:auto;bottom:calc(4.3rem + env(safe-area-inset-bottom));inset-inline:.8rem;width:auto}
+ .sres{display:none!important}
+ .mini .in{padding:.4rem .8rem}
+ .ph{padding-inline:1rem}
+}
+@media(max-width:560px){.gl div{grid-template-columns:5.2rem 1fr}}
 </style>
 </head>
 <body>
@@ -348,7 +410,7 @@ body:not(.hero-top) .htheme,body.app .htheme{display:none}
 
 <header class="hero" id="top">
   <div class="stage">
-    <button class="thm htheme" data-theme-toggle aria-label="מצב כהה או בהיר"><svg viewBox="0 0 24 24"><g class="moon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></g><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <button class="thm htheme" data-dp aria-label="תצוגה ונגישות"><span class="aa">Aa</span></button>
     <canvas id="tunnel" aria-hidden="true"></canvas>
     <i class="archf a"></i><i class="archf b"></i><i class="archf c"></i>
     <div class="titleblock" id="titleblock">
@@ -356,6 +418,7 @@ body:not(.hero-top) .htheme,body.app .htheme{display:none}
       <h1>רזין</h1>
       <p class="tag">שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא,<br>מסודרים לפי נושאים</p>
     </div>
+    <div class="moment" id="moment"><p>בכל שיעור, הקלטה ברורה</p><p>וסיכום של מה שנאמר בו</p><p>והאתר זוכר איפה עצרתם</p><a class="enter" href="#/topics">כניסה לשיעורים</a></div>
     <div class="lower" id="lower">
       <div class="stats"><b id="cnt">0</b> שיעורים · <b id="tc">0</b> נושאים</div>
       <a class="enter" href="#/topics">כניסה לשיעורים</a>
@@ -364,14 +427,21 @@ body:not(.hero-top) .htheme,body.app .htheme{display:none}
 </header>
 
 <main id="view"></main>
-<footer>שיעורי זוהר וקבלה מפי הרב אברהם גיא<small>רזין</small></footer>
-<nav class="tabs" id="tabs" aria-label="ניווט ראשי"><a href="#/" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M9 21V11a3 3 0 0 1 6 0v10"/></svg>בית</a><a href="#/topics" data-t="topics"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>נושאים</a><a href="#/continue" data-t="continue" id="tcont"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>המשך</a><a href="#/search" data-t="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>חיפוש</a><a href="#" data-theme-toggle class="tt" role="button" aria-label="מצב כהה או בהיר"><svg viewBox="0 0 24 24"><g class="moon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></g><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>מראה</span></a></nav>
+<footer>שיעורי זוהר וקבלה מפי הרב אברהם גיא<small>רזין</small><div class="fl"><a href="#/about">אודות</a><a href="#/glossary">מילון מונחים</a></div></footer>
+<nav class="tabs" id="tabs" aria-label="ניווט ראשי"><a href="#/" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M9 21V11a3 3 0 0 1 6 0v10"/></svg>בית</a><a href="#/topics" data-t="topics"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>נושאים</a><a href="#/continue" data-t="continue" id="tcont"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>המשך</a><a href="#/search" data-t="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>חיפוש</a><a href="#" data-dp class="tt" role="button" aria-label="תצוגה ונגישות"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>תצוגה</span></a></nav>
+<div class="dpanel" id="dpanel" role="dialog" aria-label="תצוגה ונגישות"><h6>תצוגה ונגישות<button data-dp aria-label="סגירה">×</button></h6>
+ <div class="row"><b>מראה</b><div class="seg"><button data-set="theme" data-v="light">בהיר</button><button data-set="theme" data-v="dark">כהה</button></div></div>
+ <div class="row"><b>גודל טקסט</b><div class="seg"><button data-set="size" data-v="0" style="font-size:.95rem">א</button><button data-set="size" data-v="1" style="font-size:1.2rem">א</button><button data-set="size" data-v="2" style="font-size:1.5rem">א</button></div></div>
+ <div class="row"><b>תנועה בפתיחה</b><div class="seg"><button data-set="calm" data-v="0">חיה</button><button data-set="calm" data-v="1">מופחתת</button></div><small>״מופחתת״ עוצרת את התנועה ברקע ואת האפקטים.</small></div></div>
+<div id="gtip" role="tooltip"></div>
 <div class="mini" id="mini"><div class="in"><button class="mplay" id="mplay" data-pb="" aria-label="נגן או השהה"></button><a class="mt" id="mt" href="#/"></a><time id="mcur" data-cur="">0:00</time><input class="rg" id="mrg" type="range" min="0" max="1000" value="0" step="1" aria-label="מיקום בהקלטה"><time class="t2" id="mtot" data-tot="">0:00</time></div></div>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const cl=s=>String(s).replace(/([א-ת])"(?=[א-ת])/g,'$1״').replace(/(^|[\s(])([א-ת]{1,2})'/g,'$1$2׳');
+const esc=s=>cl(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const nq=s=>String(s).replace(/״/g,'"').replace(/׳/g,"'");
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
@@ -380,7 +450,25 @@ const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const getTheme=()=>{try{const t=localStorage.getItem('razin-theme');if(t)return t}catch(e){}return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
 function applyTheme(t){document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#06151e':'#075b83'}
 applyTheme(getTheme());
-document.addEventListener('click',e=>{if(e.target.closest('[data-theme-toggle]')){e.preventDefault();const t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('razin-theme',t)}catch(e){}}});
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const D=document.documentElement;
+D.dataset.size=ls('razin-size')||'0';
+D.dataset.calm=ls('razin-calm')??(matchMedia('(prefers-reduced-motion:reduce)').matches?'1':'0');
+const calm=()=>D.dataset.calm==='1';
+function paintPanel(){document.querySelectorAll('.dpanel [data-set]').forEach(b=>{const k=b.dataset.set;b.classList.toggle('on',(k==='theme'?D.dataset.theme:D.dataset[k])===b.dataset.v)})}
+document.addEventListener('click',e=>{
+ const dp=e.target.closest('[data-dp]'),pn=$('#dpanel');
+ if(dp){e.preventDefault();pn.classList.toggle('on');paintPanel();return}
+ const st=e.target.closest('.dpanel [data-set]');
+ if(st){const k=st.dataset.set,v=st.dataset.v;if(k==='theme'){applyTheme(v);lset('razin-theme',v)}else{D.dataset[k]=v;lset('razin-'+k,v)}paintPanel();return}
+ if(!e.target.closest('.dpanel'))pn.classList.remove('on');
+ const g=e.target.closest('abbr.g'),tip=$('#gtip');
+ if(g){const r=g.getBoundingClientRect();tip.innerHTML='<b>'+esc(nq(g.dataset.k))+'</b><br>'+esc(GL[nq(g.dataset.k)]||'');tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';const top=r.bottom+8;tip.style.top=(top+tip.offsetHeight>innerHeight?r.top-tip.offsetHeight-8:top)+'px'}
+ else tip.style.display='none';
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#dpanel').classList.remove('on');$('#gtip').style.display='none'}});
+addEventListener('scroll',()=>{$('#gtip').style.display='none'},{passive:true});
 /* ================= data ================= */
 const ORDER=["זוהר נח","הקדמת הזוהר","זוהר בראשית","שער מ\"ן ומ\"ד","רמזים למצוות התורה","מעלות התורה וסיפורי רשב\"י","שאו מרום עיניכם","דרושי חגים"];
 const SUM={
@@ -393,7 +481,7 @@ const SUM={
  "שאו מרום עיניכם":"שלושה שיעורים על מאמר ״שאו מרום עיניכם״ מההתחלה ועד הסיום.",
  "דרושי חגים":"דרושים לחגים: ראש השנה, יום הכיפורים וחנוכה."
 };
-const TC={"זוהר נח":"#0a7aa6","הקדמת הזוהר":"#5a46b8","זוהר בראשית":"#0b9a86","שער מ\"ן ומ\"ד":"#cc5f1c","רמזים למצוות התורה":"#b02577","מעלות התורה וסיפורי רשב\"י":"#a67a00","שאו מרום עיניכם":"#2557c9","דרושי חגים":"#cf3f5b"};
+const TC={"זוהר נח":"#0a74a0","הקדמת הזוהר":"#3f4fb5","זוהר בראשית":"#07796b","שער מ\"ן ומ\"ד":"#1a5aa6","רמזים למצוות התורה":"#04798c","מעלות התורה וסיפורי רשב\"י":"#4d5fa0","שאו מרום עיניכם":"#0f66c2","דרושי חגים":"#0d7a62"};
 const col=t=>TC[t]||'#0a7aa6';
 const THM='<svg viewBox="0 0 24 24"><g class="moon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></g><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
 const HEB=['א','ב','ג','ד','ה','ו','ז','ח','ט','י'];
@@ -406,16 +494,48 @@ const save=()=>{try{localStorage.setItem('razin',JSON.stringify(ST))}catch(e){}}
 let T=[],ITEMS=[],BYID={},AV={};
 const view=$('#view');
 const A=new Audio();A.preload='metadata';
-let cur=null,lastSave=0,rate=1;
+let cur=null,lastSave=0,rate=+(ls('razin-rate')||1)||1;
 
+
+const GL={
+ 'ז"א':'זעיר אנפין — הפרצוף ה״זכרי״ בעולמות העליונים, בנוי משש ספירות: חסד, גבורה, תפארת, נצח, הוד ויסוד.',
+ 'נוקבא':'הפרצוף ה״נקבי״, בת זוגו של זעיר אנפין.',
+ 'זו"ן':'זעיר אנפין ונוקבא — הזכר והנקבה שבעולמות העליונים.',
+ 'או"א':'אבא ואמא — הספירות חכמה ובינה.',
+ 'זיווג':'ההתחברות בין ז״א לנוקבא, שדרכה יורדת השפעה ונולדות נשמות.',
+ 'מוחין':'חכמה, בינה ודעת כשהן מאירות בפרצוף.',
+ 'מ"ן':'מיין נוקבין — ״מים נקביים״: התעוררות והעלאה מלמטה למעלה, שמעוררת את הזיווג.',
+ 'מ"ד':'מיין דוכרין — ״מים זכריים״: השפעה מלמעלה למטה, מצד הזכר.',
+ 'הוי"ה':'שם הוי״ה — שם ארבע האותיות י־ה־ו־ה.',
+ 'ע"ב':'שם ע״ב — צורה של שם הוי״ה, בגימטריה 72. בציוני דפי הזוהר: ע״ב = עמוד ב׳.',
+ 'ס"ג':'שם ס״ג — צורה של שם הוי״ה, בגימטריה 63.',
+ 'מ"ה':'שם מ״ה — צורה של שם הוי״ה, בגימטריה 45.',
+ 'ב"ן':'שם ב״ן — צורה של שם הוי״ה, בגימטריה 52.',
+ 'ע"א':'בציוני דפי הזוהר: עמוד א׳.',
+ 'חג"ת':'חסד, גבורה ותפארת — שלוש מן הספירות של ז״א.',
+ 'נה"י':'נצח, הוד ויסוד — שלוש הספירות התחתונות של ז״א.',
+ 'חב"ד':'חכמה, בינה ודעת.',
+ 'חו"ג':'חסד וגבורה.',
+ 'חו"ב':'חכמה ובינה.',
+ 'ו"ק':'ו׳ קצוות — חסד, גבורה, תפארת, נצח, הוד ויסוד.',
+ 'רדל"א':'רישא דלא אתיידע — ״הראש שלא נודע״, בחינת הכתר.',
+ 'רשב"י':'רבי שמעון בר יוחאי.',
+ 'האר"י':'רבי יצחק לוריא, האר״י הקדוש מצפת.',
+ 'חז"ל':'חכמינו זכרונם לברכה.'
+};
+const GK=Object.keys(GL).sort((a,b)=>b.length-a.length);
+const gre=new RegExp('(^|[^א-ת])([והדלמבכש]{0,2})('+GK.map(k=>k.replace(/"/g,'["״]')).join('|')+')(?![א-ת])','g');
+function gx(s){s=String(s);let out='',i=0,m;gre.lastIndex=0;
+ while((m=gre.exec(s))){out+=esc(s.slice(i,m.index))+esc(m[1])+esc(m[2])+'<abbr class="g" tabindex="0" data-k="'+esc(nq(m[3]))+'">'+esc(m[3])+'</abbr>';i=m.index+m[0].length}
+ return out+esc(s.slice(i))}
 function sumHTML(it){
  const s=it.summary;
  if(!s)return `<div class="soonbox">הסיכום המפורט לשיעור הזה בהכנה ויתווסף בקרוב.</div><p class="about"><b>על הנושא:</b> ${esc(SUM[it.topic]||'')}</p>`;
- if(typeof s==='string'||Array.isArray(s))return '<div class="prose">'+[].concat(s).map(p=>`<p>${esc(p)}</p>`).join('')+'</div>';
+ if(typeof s==='string'||Array.isArray(s))return '<div class="prose">'+[].concat(s).map(p=>`<p>${gx(p)}</p>`).join('')+'</div>';
  let h='<div class="prose">';
- if(s.lead)h+=`<p class="lead">${esc(s.lead)}</p>`;
- (s.sections||[]).forEach(x=>{h+=(x.h?`<h3>${esc(x.h)}</h3>`:'')+[].concat(x.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')});
- if(s.points&&s.points.length)h+='<h3>נקודות עיקריות</h3><ul>'+s.points.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>';
+ if(s.lead)h+=`<p class="lead">${gx(s.lead)}</p>`;
+ (s.sections||[]).forEach(x=>{h+=(x.h?`<h3>${esc(x.h)}</h3>`:'')+[].concat(x.p||[]).map(p=>`<p>${gx(p)}</p>`).join('')});
+ if(s.points&&s.points.length)h+='<h3>נקודות עיקריות</h3><ul>'+s.points.map(p=>`<li>${gx(p)}</li>`).join('')+'</ul>';
  return h+'</div>';
 }
 
@@ -452,8 +572,15 @@ A.addEventListener('timeupdate',()=>{
 });
 A.addEventListener('ended',()=>{
  if(!cur)return;ST.done[cur.id]=1;delete ST.pos[cur.id];save();
+ if(SLO[sleepIdx]===-1){sleepIdx=0;paintSleep();sync();return}
  const n=nextOf(cur);if(n)playItem(n);else sync();
 });
+const SLO=[0,15,30,45,60,-1];let sleepIdx=0,sleepT=0;
+function setSleep(i){sleepIdx=i;const v=SLO[i];sleepT=v>0?Date.now()+v*60000:0;paintSleep()}
+function paintSleep(){const b=$('#sleep');if(!b)return;const v=SLO[sleepIdx];b.textContent=v===0?'טיימר שינה':v===-1?'עד סוף השיעור':'נותרו '+Math.max(1,Math.ceil((sleepT-Date.now())/60000))+' דק׳';b.classList.toggle('on',v!==0)}
+function fadePause(){let v=1;const k=setInterval(()=>{v-=.1;if(v<=.05){clearInterval(k);A.pause();try{A.volume=1}catch(e){}}else{try{A.volume=v}catch(e){}}},350)}
+setInterval(()=>{if(sleepT){paintSleep();if(Date.now()>=sleepT){sleepT=0;sleepIdx=0;fadePause();setTimeout(paintSleep,4200)}}},1000);
+const shareURL=it=>it.kind==='l'?location.origin+location.pathname.replace(/[^/]*$/,'')+'l/'+it.id+'.html':location.href;
 function sibs(it){return ITEMS.filter(x=>x.topic===it.topic)}
 function nextOf(it){const s=sibs(it),i=s.indexOf(it);for(let j=i+1;j<s.length;j++)if(s[j].audio&&AV[s[j].id]!==false)return s[j];return null}
 function sync(tick){
@@ -509,7 +636,7 @@ function rowHTML(it,k){
 }
 function home(scrollTo){
  const last=ST.last&&BYID[ST.last];
- view.innerHTML=`<section class="sec" id="topics"><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><p class="lead">שיעורי זוהר וקבלה מפי הרב אברהם גיא. בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
+ view.innerHTML=`<section class="sec hd" id="topics"><i class="archdeco big"></i><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><p class="lead">שיעורי זוהר וקבלה מפי הרב אברהם גיא. בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
  ${last?`<a class="cont" href="#/l/${last.id}"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><div><small>להמשיך מאיפה שעצרתם</small><b>${esc(last.title)}</b></div></a>`:''}
  <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}" style="--copper:color-mix(in srgb,${col(t)} var(--tcm),#fff)"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
  if(scrollTo)requestAnimationFrame(()=>$('#topics').scrollIntoView({behavior:RM?'auto':'smooth'}));
@@ -519,7 +646,7 @@ function topicPage(i){
  const its=ITEMS.filter(x=>x.topic===t);let k=0;
  const nxt=its.find(x=>x.audio&&AV[x.id]!==false&&!ST.done[x.id]);const first=nxt||its.find(x=>x.audio);const dn=its.filter(x=>ST.done[x.id]).length;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/topics">נושאים</a><span>/</span>${esc(t)}</div>
- <div class="ph"><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="by">שיעורים מפי הרב אברהם גיא</div><div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
+ <div class="ph"><i class="archdeco"></i><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="by">שיעורים מפי הרב אברהם גיא</div><div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
  <div class="lst">${its.map(x=>rowHTML(x,x.kind==='p'?0:++k)).join('')}</div>`;
  paintAvail();
 }
@@ -529,8 +656,8 @@ function lessonPage(id){
  const prev=s[i-1],next=s[i+1];
  const lessons=s.filter(x=>x.kind!=='p');const num=it.kind==='p'?'':lessons.indexOf(it)+1;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/t/${ti}">${esc(it.topic)}</a><span>/</span>${esc(it.title)}</div>
- <div class="lw"><article class="lh"><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><div class="by">מפי הרב אברהם גיא</div><h1>${esc(it.title)}</h1>
- ${it.audio?`<div class="pcard" data-id="${it.id}"><div class="ctl"><button class="pbtn" data-pb="${it.id}" aria-label="נגן או השהה">${SVG_PL}</button><button class="skip" data-skip="-15">-15s</button><button class="skip" data-skip="15">+15s</button><button class="skip rate" id="rate" title="מהירות">${rate}×</button></div><div class="seek"><time data-cur="${it.id}">0:00</time><input class="rg" data-rg="${it.id}" type="range" min="0" max="1000" value="0" aria-label="מיקום בהקלטה"><time data-tot="${it.id}">${ST.dur[it.id]?fmt(ST.dur[it.id]):'0:00'}</time></div><div class="pmsg"></div><button class="mark${ST.done[it.id]?' on':''}" id="mark">${ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי'}</button></div>`:''}
+ <div class="lw"><article class="lh"><i class="archdeco"></i><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><div class="by">מפי הרב אברהם גיא</div><h1>${esc(it.title)}</h1>
+ ${it.audio?`<div class="pcard" data-id="${it.id}"><div class="ctl"><button class="pbtn" data-pb="${it.id}" aria-label="נגן או השהה">${SVG_PL}</button><button class="skip" data-skip="-15">-15s</button><button class="skip" data-skip="15">+15s</button><button class="skip rate" id="rate" title="מהירות">${rate}×</button></div><div class="seek"><time data-cur="${it.id}">0:00</time><input class="rg" data-rg="${it.id}" type="range" min="0" max="1000" value="0" aria-label="מיקום בהקלטה"><time data-tot="${it.id}">${ST.dur[it.id]?fmt(ST.dur[it.id]):'0:00'}</time></div><div class="pmsg"></div><div class="xtra"><button class="mark${ST.done[it.id]?' on':''}" id="mark">${ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי'}</button><button class="mark" id="sleep">טיימר שינה</button>${it.kind==='l'?'<button class="mark" id="share">שיתוף</button>':''}</div></div>`:''}
  ${it.kind==='p'&&it.text?`<div class="arm">${esc(it.text)}</div>`:''}
  <section class="sumbox"><h2>מה נאמר בשיעור</h2>${sumHTML(it)}</section>
  <nav class="pn">${prev?`<a href="#/l/${prev.id}"><small>→ הקודם</small><b>${esc(prev.title)}</b></a>`:'<span></span>'}${next?`<a class="nx" href="#/l/${next.id}"><small>הבא ←</small><b>${esc(next.title)}</b></a>`:''}</nav></article>
@@ -539,8 +666,10 @@ function lessonPage(id){
  if(pc){
   const b=pc.querySelector('.pbtn');b.addEventListener('click',()=>toggle(it));
   pc.querySelectorAll('[data-skip]').forEach(x=>x.addEventListener('click',()=>{if(cur===it){A.currentTime=Math.max(0,Math.min(A.duration||1e9,A.currentTime+ +x.dataset.skip))}}));
-  $('#rate').addEventListener('click',()=>{const R=[1,1.25,1.5,1.75,2,.85];rate=R[(R.indexOf(rate)+1)%R.length];A.playbackRate=rate;$('#rate').textContent=rate+'×'});
+  $('#rate').addEventListener('click',()=>{const R=[1,1.25,1.5,1.75,2,.85];rate=R[(R.indexOf(rate)+1)%R.length];A.playbackRate=rate;lset('razin-rate',rate);$('#rate').textContent=rate+'×'});
   const mk=$('#mark');mk.addEventListener('click',()=>{if(ST.done[it.id])delete ST.done[it.id];else ST.done[it.id]=1;save();mk.classList.toggle('on',!!ST.done[it.id]);mk.textContent=ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי';document.querySelectorAll('.side a').forEach(a=>{if(a.getAttribute('href')==='#/l/'+it.id)a.classList.toggle('done',!!ST.done[it.id])})});
+  paintSleep();$('#sleep').addEventListener('click',()=>{setSleep((sleepIdx+1)%SLO.length)});
+  const sh=$('#share');if(sh)sh.addEventListener('click',async()=>{const u=shareURL(it);try{if(navigator.share)await navigator.share({title:it.title+' · רזין',text:'שיעור מפי הרב אברהם גיא',url:u});else{await navigator.clipboard.writeText(u);sh.textContent='הקישור הועתק ✓';setTimeout(()=>sh.textContent='שיתוף',2200)}}catch(e){}});
   const r=pc.querySelector('input.rg');dragRange(r);
   r.addEventListener('input',()=>{if(cur!==it){playItem(it);A.pause()}});
   if(cur===it){sync()}
@@ -548,12 +677,36 @@ function lessonPage(id){
  }
  paintAvail();mini();sync();
 }
+const hit=(x,v)=>{v=nq(v);return nq(x.title+' '+x.topic).includes(v)||(x.summary&&nq(JSON.stringify(x.summary).replace(/\\"/g,'"')).includes(v))};
 function searchPage(){
  view.innerHTML='<div class="sp"><input id="sq" type="search" placeholder="חיפוש שיעור לפי שם או נושא" autocomplete="off" aria-label="חיפוש"><div class="lst" id="sl"></div></div>';
  const q=$('#sq'),l=$('#sl');
- const go=()=>{const v=q.value.trim();const m=v?ITEMS.filter(x=>(x.title+' '+x.topic).includes(v)||(x.summary&&JSON.stringify(x.summary).includes(v))):ITEMS.filter(x=>ST.done[x.id]||ST.pos[x.id]);
+ const go=()=>{const v=q.value.trim();const m=v?ITEMS.filter(x=>hit(x,v)):ITEMS.filter(x=>ST.done[x.id]||ST.pos[x.id]);
   l.innerHTML=(v?'':'<div class="prg">'+(m.length?'שיעורים ששמעתם':'כתבו כדי לחפש בין כל השיעורים')+'</div>')+m.map(x=>rowHTML(x,0).replace('<span class="no">0</span>','<span class="no">·</span>')).join('')};
  q.addEventListener('input',go);go();setTimeout(()=>q.focus(),50);
+}
+function tl(name,label){const i=T.indexOf(name);return i<0?esc(label||name):`<a href="#/t/${i}">${esc(label||name)}</a>`}
+function aboutPage(){
+ view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span>אודות</div>
+ <div class="ph"><i class="archdeco"></i><div class="kick3">אודות האתר</div><h1>רזין</h1><p>ארכיון נוח של שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא. לכל שיעור יש הקלטה וסיכום של מה שנאמר בו, והכול מסודר לפי נושאים.</p></div>
+ <div class="prose abt">
+ <h3>איך לומדים כאן</h3>
+ <p>בוחרים נושא, נכנסים לשיעור ולוחצים על הנגן. האתר זוכר איפה עצרתם בכל שיעור, ומסמן ✓ ליד שיעורים ששמעתם. בסוף שיעור הוא עובר לשיעור הבא באותו נושא. אפשר לקבוע טיימר שינה, לשנות מהירות, ולשתף שיעור בקישור.</p>
+ <h3>מאיפה מתחילים</h3>
+ <ul><li>לטעימה ראשונה: ${tl('מעלות התורה וסיפורי רשב"י','מעלות התורה וסיפורי רשב״י')}.</li><li>ללימוד רציף בטקסט הזוהר: ${tl('הקדמת הזוהר')} ואחריו ${tl('זוהר בראשית')}.</li><li>לדרושי האר״י: ${tl('שער מ"ן ומ"ד','שער מ״ן ומ״ד')}, לפי הסדר.</li></ul>
+ <h3>על הסיכומים</h3>
+ <p>הסיכומים נכתבו בעזרת כלי בינה מלאכותית, על סמך ההקלטות. הם נועדו להקל על הכניסה לשיעור ולמצוא מה נאמר בו, ועלולות להיות בהם שגיאות. ההקלטה של הרב היא המקור. מונחים וראשי תיבות מסומנים בקו מנוקד, ובלחיצה מופיע הסבר קצר. יש גם <a href="#/glossary">מילון מונחים</a>.</p>
+ <h3>להתקין כאפליקציה</h3>
+ <p>באייפון, בספארי: כפתור השיתוף ואז ״הוספה למסך הבית״. באנדרואיד, בכרום: התפריט ואז ״התקנת אפליקציה״ או ״הוספה למסך הבית״. אחר כך אפשר להיכנס ולהאזין ישר מהמסך הראשי.</p>
+ <h3>תצוגה ונגישות</h3>
+ <p>בכפתור ״תצוגה״ אפשר לבחור מראה בהיר או כהה, להגדיל את הטקסט, ולהפחית את התנועה בפתיחה.</p>
+ </div>`;
+}
+function glossPage(){
+ const ks=Object.keys(GL).sort((a,b)=>a.localeCompare(b,'he'));
+ view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/about">אודות</a><span>/</span>מילון מונחים</div>
+ <div class="ph"><i class="archdeco"></i><div class="kick3">מילון</div><h1>מונחים וראשי תיבות</h1><p>הסברים קצרים למונחים שחוזרים בשיעורים ובסיכומים.</p></div>
+ <div class="gl">${ks.map(k=>`<div><b>${esc(k)}</b><span>${esc(GL[k])}</span></div>`).join('')}</div>`;
 }
 function notFound(){view.innerHTML='<div class="empty">לא מצאנו את הדף הזה. <a href="#/" style="color:var(--copper2)">חזרה לדף הראשי</a></div>'}
 
@@ -569,10 +722,13 @@ function route(){
  if(a==='t')topicPage(+b);
  else if(a==='l')lessonPage(decodeURIComponent(b||''));
  else if(a==='search')searchPage();
+ else if(a==='about')aboutPage();
+ else if(a==='glossary')glossPage();
  else if(a==='continue'){const l=ST.last&&BYID[ST.last];location.replace(l?'#/l/'+l.id:'#/topics');return}
  else home(false);
  if(!isHome||!a)scrollTo(0,0);
  document.querySelectorAll('.bar .chip').forEach(c=>c.classList.toggle('on',a==='t'&&c.dataset.i==b||a==='l'&&BYID[b]&&c.dataset.i==topicIdx(BYID[b].topic)));
+ document.title=(a==='l'&&BYID[b]?cl(BYID[b].title)+' · ':a==='about'?'אודות · ':a==='glossary'?'מילון מונחים · ':a==='t'&&T[+b]?cl(T[+b])+' · ':'')+'רזין · שיעורי זוהר וקבלה';
  $('#sres').classList.remove('on');mini();readScroll();
 }
 
@@ -582,17 +738,17 @@ Promise.all([
 ]).then(([d,ps])=>{
  const L=d.lessons||[];
  (ps.passages||ps||[]).forEach?.call(ps.passages||ps||[],p=>ITEMS.push({id:String(p.id),kind:'p',title:p.title,ref:p.ref,text:p.text,topic:'זוהר נח',audio:null,summary:p.summary}));
- L.forEach(l=>ITEMS.push({id:String(l.id),kind:'l',title:l.title,topic:l.topic,audio:l.audio,summary:l.summary}));
+ L.forEach(l=>ITEMS.push({id:String(l.id),kind:'l',title:l.title.replace(/^זהר(?![א-ת])/,'זוהר'),topic:l.topic,audio:l.audio,summary:l.summary}));
  const present=[...new Set(ITEMS.map(x=>x.topic))];
  T=[...ORDER.filter(t=>present.includes(t)),...present.filter(t=>!ORDER.includes(t))];
  ITEMS.sort((a,b)=>topicIdx(a.topic)-topicIdx(b.topic)||0);
  ITEMS.forEach(x=>BYID[x.id]=x);
  $('#cnt').textContent=ITEMS.filter(x=>x.kind==='l').length;$('#tc').textContent=T.length;
- $('#nav').innerHTML='<a class="brand" href="#/topics">רזין</a>'+T.map((t,i)=>`<a class="chip" data-i="${i}" href="#/t/${i}" style="--c:${col(t)}">${esc(t)}</a>`).join('')+'<button class="thm" data-theme-toggle aria-label="מצב כהה או בהיר">'+THM+'</button><div class="sbox"><input id="q" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" autocomplete="off"></div>';
+ $('#nav').innerHTML='<a class="brand" href="#/topics">רזין</a>'+T.map((t,i)=>`<a class="chip" data-i="${i}" href="#/t/${i}" style="--c:${col(t)}">${esc(t)}</a>`).join('')+'<a class="chip plain" href="#/about">אודות</a><button class="thm" data-dp aria-label="תצוגה ונגישות"><span class="aa">Aa</span></button><div class="sbox"><input id="q" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" autocomplete="off"></div>';
  const q=$('#q'),sr=$('#sres');
  q.addEventListener('input',()=>{
   const v=q.value.trim();if(!v){sr.classList.remove('on');return}
-  const m=ITEMS.filter(x=>(x.title+' '+x.topic).includes(v)||(x.summary&&JSON.stringify(x.summary).includes(v))).slice(0,14);
+  const m=ITEMS.filter(x=>hit(x,v)).slice(0,14);
   sr.innerHTML=m.length?m.map(x=>`<a href="#/l/${x.id}"><b>${esc(x.title)}</b><small>${esc(x.topic)}</small></a>`).join(''):'<div class="none">לא נמצאו שיעורים</div>';
   sr.classList.add('on');
  });
@@ -605,7 +761,8 @@ Promise.all([
 }).catch(e=>{console.error(e);view.innerHTML='<div class="empty">לא הצלחנו לטעון את השיעורים. נסו לרענן.</div>'});
 
 /* ================= hero ================= */
-const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower');
+const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),mo=$('#moment'),ml=[...document.querySelectorAll('#moment p')],mb=$('#moment .enter');
+const MW=[[.2,.34],[.32,.46],[.44,.58]];
 let target=0,P=0;
 function readScroll(){
   if(document.body.classList.contains('app')){target=0;document.body.classList.remove('hero-top');return}
@@ -620,6 +777,9 @@ function ui(p){
   const f=1-smooth(.03,.2,p);
   tb.style.opacity=f;tb.style.transform=`translateY(${(-50*(1-f)).toFixed(1)}px) scale(${(1+.1*(1-f)).toFixed(3)})`;
   lower.style.opacity=1-smooth(.02,.14,p);
+  const out=1-smooth(.82,.92,p);mo.style.opacity=out;
+  ml.forEach((e,i)=>{const a=smooth(MW[i][0],MW[i][1],p);e.style.opacity=a;e.style.transform='translateY('+(16*(1-a)).toFixed(1)+'px)'});
+  const b=smooth(.58,.7,p)*out;mb.style.opacity=b;mb.style.pointerEvents=b>.5?'auto':'none';
 }
 const cv=$('#tunnel');
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
@@ -688,13 +848,13 @@ else{
   const t0=performance.now();let last=-1;
   const frame=now=>{
     requestAnimationFrame(frame);
-    P+=(target-P)*(RM?1:.12);
+    P+=(target-P)*(calm()?1:.12);
     if(Math.abs(target-P)<.0004)P=target;
     ui(P);
     if(!vis||document.hidden)return;
-    if(RM&&P===last)return;last=P;
+    const dk0=D.dataset.theme==='dark'?1:0,key=P+'|'+dk0+'|'+W+'|'+H;if(calm()&&key===last)return;last=key;
     M[0]+=(MT[0]-M[0])*.04;M[1]+=(MT[1]-M[1])*.04;
-    gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uT,RM?3:(now-t0)/1000);gl.uniform1f(U.uP,P);{const dk=document.documentElement.dataset.theme==='dark';gl.uniform3f(U.uBg,dk?.024:1,dk?.082:1,dk?.118:1)}gl.uniform2f(U.uM,RM?0:M[0],RM?0:M[1]);
+    gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uT,calm()?3:(now-t0)/1000);gl.uniform1f(U.uP,P);{const dk=document.documentElement.dataset.theme==='dark';gl.uniform3f(U.uBg,dk?.024:1,dk?.082:1,dk?.118:1)}gl.uniform2f(U.uM,calm()?0:M[0],calm()?0:M[1]);
     gl.drawArrays(gl.TRIANGLES,0,3);
   };
   requestAnimationFrame(frame);
