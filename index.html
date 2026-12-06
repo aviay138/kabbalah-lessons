@@ -292,6 +292,25 @@ input.rg::-webkit-slider-thumb{background:var(--copper)}input.rg::-moz-range-thu
 .sres{border-radius:0}
 footer{color:var(--copper2)}
 .enter{border-radius:0;color:var(--copper2);font-weight:700;letter-spacing:.03em}
+
+.kick3{font-size:.85rem;font-weight:700;letter-spacing:.18em;color:var(--mute)}
+.sec .kick3+h2{margin-top:.4rem}
+.strip{display:flex;gap:4px;height:8px;margin-top:1.6rem;max-width:32rem}.strip i{flex:1;display:block}
+.sec h2::after{display:none}
+.card{border-inline-start:6px solid var(--copper);padding-inline-start:1.3rem;margin-bottom:.5rem;border-bottom:0;background:linear-gradient(to left,color-mix(in srgb,var(--copper) 7%,#fff),#fff 55%)}
+.grid{border-top:0}
+.card:hover{background:color-mix(in srgb,var(--copper) 13%,#fff);padding-inline-start:1.6rem}
+.card h3{color:var(--bone)}
+.bar .chip::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--c);margin-inline-end:.45rem;vertical-align:.08em}
+.bar .chip.on{border-bottom-color:var(--c);color:var(--bone)}
+.ph{border-bottom:0;position:relative;padding-top:1.4rem;border-top:8px solid var(--copper)}
+.ph h1,.ph .snum{color:var(--copper2)}
+.ph .snum{background:color-mix(in srgb,var(--copper) 9%,#fff)}
+.lh h1{color:var(--bone)}
+article.lh{border-top:8px solid var(--copper);padding-top:1.2rem}
+.side{border-top-color:var(--copper)}
+.li .no{color:color-mix(in srgb,var(--copper) 40%,#fff)}
+.li:hover .no,.li.cur .no,.li.done .no{color:var(--copper)}
 </style>
 </head>
 <body>
@@ -341,6 +360,8 @@ const SUM={
  "שאו מרום עיניכם":"שלושה שיעורים על מאמר ״שאו מרום עיניכם״ מההתחלה ועד הסיום.",
  "דרושי חגים":"דרושים לחגים: ראש השנה, יום הכיפורים וחנוכה."
 };
+const TC={"זוהר נח":"#0a7aa6","הקדמת הזוהר":"#5a46b8","זוהר בראשית":"#0b9a86","שער מ\"ן ומ\"ד":"#cc5f1c","רמזים למצוות התורה":"#b02577","מעלות התורה וסיפורי רשב\"י":"#a67a00","שאו מרום עיניכם":"#2557c9","דרושי חגים":"#cf3f5b"};
+const col=t=>TC[t]||'#0a7aa6';
 const HEB=['א','ב','ג','ד','ה','ו','ז','ח','ט','י'];
 const fmt=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0')};
 const SVG_PL='<svg class="pl" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M3.5 2h3.4v12H3.5zM9.1 2h3.4v12H9.1z"/></svg>';
@@ -454,9 +475,9 @@ function rowHTML(it,k){
 }
 function home(scrollTo){
  const last=ST.last&&BYID[ST.last];
- view.innerHTML=`<section class="sec" id="topics"><h2>הנושאים</h2><p class="lead">בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
+ view.innerHTML=`<section class="sec" id="topics"><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><div class="strip">${T.map(t=>`<i style="background:${col(t)}"></i>`).join('')}</div><p class="lead">בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
  ${last?`<a class="cont" href="#/l/${last.id}"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><div><small>להמשיך מאיפה שעצרתם</small><b>${esc(last.title)}</b></div></a>`:''}
- <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
+ <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}" style="--copper:${col(t)}"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
  if(scrollTo)requestAnimationFrame(()=>$('#topics').scrollIntoView({behavior:RM?'auto':'smooth'}));
 }
 function topicPage(i){
@@ -507,6 +528,7 @@ function route(){
  const h=location.hash.replace(/^#\/?/,'');const [a,b]=h.split('/');
  const isHome=!a;
  document.body.classList.toggle('app',!isHome);
+ {const tp=a==='t'?T[+b]:a==='l'&&BYID[decodeURIComponent(b||'')]?BYID[decodeURIComponent(b||'')].topic:null;const c=tp?col(tp):'';view.style.setProperty('--copper',c||'');view.style.setProperty('--copper2',c?'color-mix(in srgb,'+c+' 70%,#000)':'');if(!c){view.style.removeProperty('--copper');view.style.removeProperty('--copper2')}}
  document.querySelectorAll('#tabs a').forEach(t=>t.classList.toggle('on',t.dataset.t===(a||'home')||(t.dataset.t==='topics'&&(a==='t'||a==='l'))));
  $('#tcont').hidden=!(ST.last&&BYID[ST.last]);
  $('#bar').classList.toggle('on',!isHome||document.body.dataset.past==='1');
@@ -532,7 +554,7 @@ Promise.all([
  ITEMS.sort((a,b)=>topicIdx(a.topic)-topicIdx(b.topic)||0);
  ITEMS.forEach(x=>BYID[x.id]=x);
  $('#cnt').textContent=ITEMS.filter(x=>x.kind==='l').length;$('#tc').textContent=T.length;
- $('#nav').innerHTML='<a class="brand" href="#/topics">רזין</a>'+T.map((t,i)=>`<a class="chip" data-i="${i}" href="#/t/${i}">${esc(t)}</a>`).join('')+'<div class="sbox"><input id="q" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" autocomplete="off"></div>';
+ $('#nav').innerHTML='<a class="brand" href="#/topics">רזין</a>'+T.map((t,i)=>`<a class="chip" data-i="${i}" href="#/t/${i}" style="--c:${col(t)}">${esc(t)}</a>`).join('')+'<div class="sbox"><input id="q" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" autocomplete="off"></div>';
  const q=$('#q'),sr=$('#sres');
  q.addEventListener('input',()=>{
   const v=q.value.trim();if(!v){sr.classList.remove('on');return}
