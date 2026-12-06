@@ -1,4 +1,4 @@
-const V='rezin-v4',SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','fonts/noto-serif-hebrew-hebrew-wght-normal.woff2','fonts/noto-serif-hebrew-latin-wght-normal.woff2','fonts/assistant-hebrew-wght-normal.woff2','fonts/assistant-latin-wght-normal.woff2','fonts/bellefair-hebrew-400-normal.woff2'];
+const V='rezin-v5',SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','fonts/noto-serif-hebrew-hebrew-wght-normal.woff2','fonts/noto-serif-hebrew-latin-wght-normal.woff2','fonts/assistant-hebrew-wght-normal.woff2','fonts/assistant-latin-wght-normal.woff2','fonts/bellefair-hebrew-400-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
