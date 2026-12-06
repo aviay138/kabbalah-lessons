@@ -203,6 +203,21 @@ footer small{display:block;color:var(--mute);font-family:var(--sans);font-size:.
 
 
 /* ===== editorial refinement ===== */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:58;display:none;background:rgba(255,255,255,.98);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.5rem 0 .45rem;text-decoration:none;font-size:.78rem;font-weight:600;color:var(--mute)}
+.tabs svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--copper)}
+.tabs a[hidden]{display:none}
+@media(max-width:820px){.tabs{display:flex}body{padding-bottom:calc(3.6rem + env(safe-area-inset-bottom))}.mini{bottom:calc(3.5rem + env(safe-area-inset-bottom))}footer{padding-bottom:3rem}.bar .sbox{display:none}}
+body.hero-top .tabs{display:none}
+.sp{padding-top:1rem}.sp input{width:100%;font:inherit;font-size:1.25rem;padding:.8rem .2rem;border:0;border-bottom:2px solid var(--bone);background:none;color:var(--bone);border-radius:0}
+.sp input:focus{outline:0;border-bottom-color:var(--copper)}
+.sp .lst{margin-top:1rem}
+.mark{margin-top:.9rem;display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600;color:var(--mute);padding:.4rem .9rem;border:1px solid var(--line2)}
+.mark.on{color:#fff;background:var(--copper);border-color:var(--copper)}
+.prg{font-size:.9rem;color:var(--mute);margin-top:.9rem}
+.prg i{display:block;height:3px;background:var(--line);margin-top:.4rem;max-width:22rem}.prg i b{display:block;height:100%;background:var(--copper)}
+
 body{font-weight:400;font-size:1.1rem;line-height:1.8;letter-spacing:.005em;font-feature-settings:"kern","liga"}
 body::after{display:none}
 .bar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
@@ -303,6 +318,7 @@ footer{color:var(--copper2)}
 
 <main id="view"></main>
 <footer>״והמשכילים יזהירו כזוהר הרקיע״<small>דניאל יב, ג</small></footer>
+<nav class="tabs" id="tabs" aria-label="ניווט ראשי"><a href="#/" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M9 21V11a3 3 0 0 1 6 0v10"/></svg>בית</a><a href="#/topics" data-t="topics"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>נושאים</a><a href="#/continue" data-t="continue" id="tcont"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>המשך</a><a href="#/search" data-t="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>חיפוש</a></nav>
 <div class="mini" id="mini"><div class="in"><button class="mplay" id="mplay" data-pb="" aria-label="נגן או השהה"></button><a class="mt" id="mt" href="#/"></a><time id="mcur" data-cur="">0:00</time><input class="rg" id="mrg" type="range" min="0" max="1000" value="0" step="1" aria-label="מיקום בהקלטה"><time class="t2" id="mtot" data-tot="">0:00</time></div></div>
 
 <script>
@@ -440,15 +456,15 @@ function home(scrollTo){
  const last=ST.last&&BYID[ST.last];
  view.innerHTML=`<section class="sec" id="topics"><h2>הנושאים</h2><p class="lead">בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
  ${last?`<a class="cont" href="#/l/${last.id}"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><div><small>להמשיך מאיפה שעצרתם</small><b>${esc(last.title)}</b></div></a>`:''}
- <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?dn+' הושלמו':'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
+ <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
  if(scrollTo)requestAnimationFrame(()=>$('#topics').scrollIntoView({behavior:RM?'auto':'smooth'}));
 }
 function topicPage(i){
  const t=T[i];if(!t)return notFound();
  const its=ITEMS.filter(x=>x.topic===t);let k=0;
- const first=its.find(x=>x.audio);
+ const nxt=its.find(x=>x.audio&&AV[x.id]!==false&&!ST.done[x.id]);const first=nxt||its.find(x=>x.audio);const dn=its.filter(x=>ST.done[x.id]).length;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/topics">נושאים</a><span>/</span>${esc(t)}</div>
- <div class="ph"><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p><div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>התחילו ללמוד</a>`:''}</div></div>
+ <div class="ph"><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
  <div class="lst">${its.map(x=>rowHTML(x,x.kind==='p'?0:++k)).join('')}</div>`;
  paintAvail();
 }
@@ -459,7 +475,7 @@ function lessonPage(id){
  const lessons=s.filter(x=>x.kind!=='p');const num=it.kind==='p'?'':lessons.indexOf(it)+1;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/t/${ti}">${esc(it.topic)}</a><span>/</span>${esc(it.title)}</div>
  <div class="lw"><article class="lh"><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><h1>${esc(it.title)}</h1>
- ${it.audio?`<div class="pcard" data-id="${it.id}"><div class="ctl"><button class="pbtn" data-pb="${it.id}" aria-label="נגן או השהה">${SVG_PL}</button><button class="skip" data-skip="-15">-15s</button><button class="skip" data-skip="15">+15s</button><button class="skip rate" id="rate" title="מהירות">${rate}×</button></div><div class="seek"><time data-cur="${it.id}">0:00</time><input class="rg" data-rg="${it.id}" type="range" min="0" max="1000" value="0" aria-label="מיקום בהקלטה"><time data-tot="${it.id}">${ST.dur[it.id]?fmt(ST.dur[it.id]):'0:00'}</time></div><div class="pmsg"></div></div>`:''}
+ ${it.audio?`<div class="pcard" data-id="${it.id}"><div class="ctl"><button class="pbtn" data-pb="${it.id}" aria-label="נגן או השהה">${SVG_PL}</button><button class="skip" data-skip="-15">-15s</button><button class="skip" data-skip="15">+15s</button><button class="skip rate" id="rate" title="מהירות">${rate}×</button></div><div class="seek"><time data-cur="${it.id}">0:00</time><input class="rg" data-rg="${it.id}" type="range" min="0" max="1000" value="0" aria-label="מיקום בהקלטה"><time data-tot="${it.id}">${ST.dur[it.id]?fmt(ST.dur[it.id]):'0:00'}</time></div><div class="pmsg"></div><button class="mark${ST.done[it.id]?' on':''}" id="mark">${ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי'}</button></div>`:''}
  ${it.kind==='p'&&it.text?`<div class="arm">${esc(it.text)}</div>`:''}
  <section class="sumbox"><h2>מה נאמר בשיעור</h2>${sumHTML(it)}</section>
  <nav class="pn">${prev?`<a href="#/l/${prev.id}"><small>→ הקודם</small><b>${esc(prev.title)}</b></a>`:'<span></span>'}${next?`<a class="nx" href="#/l/${next.id}"><small>הבא ←</small><b>${esc(next.title)}</b></a>`:''}</nav></article>
@@ -469,6 +485,7 @@ function lessonPage(id){
   const b=pc.querySelector('.pbtn');b.addEventListener('click',()=>toggle(it));
   pc.querySelectorAll('[data-skip]').forEach(x=>x.addEventListener('click',()=>{if(cur===it){A.currentTime=Math.max(0,Math.min(A.duration||1e9,A.currentTime+ +x.dataset.skip))}}));
   $('#rate').addEventListener('click',()=>{const R=[1,1.25,1.5,1.75,2,.85];rate=R[(R.indexOf(rate)+1)%R.length];A.playbackRate=rate;$('#rate').textContent=rate+'×'});
+  const mk=$('#mark');mk.addEventListener('click',()=>{if(ST.done[it.id])delete ST.done[it.id];else ST.done[it.id]=1;save();mk.classList.toggle('on',!!ST.done[it.id]);mk.textContent=ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי';document.querySelectorAll('.side a').forEach(a=>{if(a.getAttribute('href')==='#/l/'+it.id)a.classList.toggle('done',!!ST.done[it.id])})});
   const r=pc.querySelector('input.rg');dragRange(r);
   r.addEventListener('input',()=>{if(cur!==it){playItem(it);A.pause()}});
   if(cur===it){sync()}
@@ -476,17 +493,28 @@ function lessonPage(id){
  }
  paintAvail();mini();sync();
 }
+function searchPage(){
+ view.innerHTML='<div class="sp"><input id="sq" type="search" placeholder="חיפוש שיעור לפי שם או נושא" autocomplete="off" aria-label="חיפוש"><div class="lst" id="sl"></div></div>';
+ const q=$('#sq'),l=$('#sl');
+ const go=()=>{const v=q.value.trim();const m=v?ITEMS.filter(x=>(x.title+' '+x.topic).includes(v)||(x.summary&&JSON.stringify(x.summary).includes(v))):ITEMS.filter(x=>ST.done[x.id]||ST.pos[x.id]);
+  l.innerHTML=(v?'':'<div class="prg">'+(m.length?'שיעורים ששמעתם':'כתבו כדי לחפש בין כל השיעורים')+'</div>')+m.map(x=>rowHTML(x,0).replace('<span class="no">0</span>','<span class="no">·</span>')).join('')};
+ q.addEventListener('input',go);go();setTimeout(()=>q.focus(),50);
+}
 function notFound(){view.innerHTML='<div class="empty">לא מצאנו את הדף הזה. <a href="#/" style="color:var(--copper2)">חזרה לדף הראשי</a></div>'}
 
 /* ---------- router ---------- */
 function route(){
  const h=location.hash.replace(/^#\/?/,'');const [a,b]=h.split('/');
- const isHome=!a||a==='topics';
+ const isHome=!a;
  document.body.classList.toggle('app',!isHome);
+ document.querySelectorAll('#tabs a').forEach(t=>t.classList.toggle('on',t.dataset.t===(a||'home')||(t.dataset.t==='topics'&&(a==='t'||a==='l'))));
+ $('#tcont').hidden=!(ST.last&&BYID[ST.last]);
  $('#bar').classList.toggle('on',!isHome||document.body.dataset.past==='1');
  if(a==='t')topicPage(+b);
  else if(a==='l')lessonPage(decodeURIComponent(b||''));
- else home(a==='topics');
+ else if(a==='search')searchPage();
+ else if(a==='continue'){const l=ST.last&&BYID[ST.last];location.replace(l?'#/l/'+l.id:'#/topics');return}
+ else home(false);
  if(!isHome||!a)scrollTo(0,0);
  document.querySelectorAll('.bar .chip').forEach(c=>c.classList.toggle('on',a==='t'&&c.dataset.i==b||a==='l'&&BYID[b]&&c.dataset.i==topicIdx(BYID[b].topic)));
  $('#sres').classList.remove('on');mini();readScroll();
@@ -504,7 +532,7 @@ Promise.all([
  ITEMS.sort((a,b)=>topicIdx(a.topic)-topicIdx(b.topic)||0);
  ITEMS.forEach(x=>BYID[x.id]=x);
  $('#cnt').textContent=ITEMS.filter(x=>x.kind==='l').length;$('#tc').textContent=T.length;
- $('#nav').innerHTML='<a class="brand" href="#/">רזין</a>'+T.map((t,i)=>`<a class="chip" data-i="${i}" href="#/t/${i}">${esc(t)}</a>`).join('')+'<div class="sbox"><input id="q" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" autocomplete="off"></div>';
+ $('#nav').innerHTML='<a class="brand" href="#/topics">רזין</a>'+T.map((t,i)=>`<a class="chip" data-i="${i}" href="#/t/${i}">${esc(t)}</a>`).join('')+'<div class="sbox"><input id="q" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" autocomplete="off"></div>';
  const q=$('#q'),sr=$('#sres');
  q.addEventListener('input',()=>{
   const v=q.value.trim();if(!v){sr.classList.remove('on');return}
@@ -524,11 +552,11 @@ Promise.all([
 const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),verse=$('#verse');
 let target=0,P=0;
 function readScroll(){
-  if(document.body.classList.contains('app')){target=0;return}
+  if(document.body.classList.contains('app')){target=0;document.body.classList.remove('hero-top');return}
   const r=hero.getBoundingClientRect();
   if(!hero.offsetHeight)return;
   target=clamp(-r.top/(hero.offsetHeight-innerHeight));
-  const past=r.bottom<innerHeight*.45;document.body.dataset.past=past?'1':'';
+  const past=r.bottom<innerHeight*.45;document.body.dataset.past=past?'1':'';document.body.classList.toggle('hero-top',!past);
   bar.classList.toggle('on',past||/^#\/[tl]\//.test(location.hash));
 }
 addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();
