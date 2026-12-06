@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>רזין · שיעורי זוהר וקבלה</title>
 <meta name="description" content="רזין: שיעורי זוהר וקבלה בהקלטה, מסודרים לפי נושאים">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#075b83">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="רזין">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="רזין · שיעורי זוהר וקבלה">
 <meta property="og:description" content="הקלטות לימוד בזוהר ובדרושי האר״י, מסודרות לפי נושאים">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d1714'/%3E%3Cpath d='M14 58V28a18 18 0 0 1 36 0v30' fill='none' stroke='%23d29a62' stroke-width='4'/%3E%3Cpath d='M23 58V30a9 9 0 0 1 18 0v28' fill='none' stroke='%23d29a62' stroke-width='2.5' opacity='.6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="preload" href="fonts/noto-serif-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bellefair-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -352,7 +358,18 @@ function playItem(it){
  if(!it||!it.audio||AV[it.id]===false)return;
  if(cur!==it)setSrc(it);
  ST.last=it.id;save();
- A.play().catch(()=>{});mini();
+ A.play().catch(()=>{});media(it);mini();
+}
+function media(it){
+ if(!('mediaSession' in navigator))return;
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'הרב אברהם גיא',album:it.topic+' · רזין',artwork:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
+ const ms=navigator.mediaSession;
+ ms.setActionHandler('play',()=>A.play());ms.setActionHandler('pause',()=>A.pause());
+ ms.setActionHandler('seekbackward',()=>{A.currentTime=Math.max(0,A.currentTime-15)});
+ ms.setActionHandler('seekforward',()=>{A.currentTime=Math.min(A.duration||1e9,A.currentTime+15)});
+ ms.setActionHandler('nexttrack',()=>{const n=nextOf(cur);if(n)playItem(n)});
+ ms.setActionHandler('previoustrack',()=>{const s=sibs(cur),p=s[s.indexOf(cur)-1];if(p&&p.audio)playItem(p);else A.currentTime=0});
+ ms.setActionHandler('seekto',e=>{if(e.seekTime!=null)A.currentTime=e.seekTime})}catch(e){}
 }
 function toggle(it){if(cur===it){A.paused?A.play().catch(()=>{}):A.pause()}else playItem(it)}
 A.addEventListener('play',()=>sync());A.addEventListener('pause',()=>{sync();save()});
@@ -500,7 +517,7 @@ Promise.all([
  sr.addEventListener('click',()=>{q.value=''});
  addEventListener('hashchange',route);
  document.addEventListener('click',e=>{const a=e.target.closest('[data-autoplay]');if(a){const it=BYID[a.dataset.autoplay];setTimeout(()=>playItem(it),50)}});
- route();checkAvail();
+ route();checkAvail();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }).catch(e=>{console.error(e);view.innerHTML='<div class="empty">לא הצלחנו לטעון את השיעורים. נסו לרענן.</div>'});
 
 /* ================= hero ================= */
