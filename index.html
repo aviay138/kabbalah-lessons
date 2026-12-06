@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>רזין · שיעורי זוהר וקבלה</title>
-<meta name="description" content="רזין: שיעורי זוהר וקבלה בהקלטה, מסודרים לפי נושאים">
+<meta name="description" content="רזין: שיעורי זוהר וקבלה מפי הרב אברהם גיא, מסודרים לפי נושאים">
 <meta name="theme-color" content="#075b83">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="רזין">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="רזין · שיעורי זוהר וקבלה">
-<meta property="og:description" content="הקלטות לימוד בזוהר ובדרושי האר״י, מסודרות לפי נושאים">
+<meta property="og:description" content="שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="preload" href="fonts/noto-serif-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -311,6 +311,9 @@ article.lh{border-top:8px solid var(--copper);padding-top:1.2rem}
 .side{border-top-color:var(--copper)}
 .li .no{color:color-mix(in srgb,var(--copper) 40%,#fff)}
 .li:hover .no,.li.cur .no,.li.done .no{color:var(--copper)}
+.by{font-size:.9rem;font-weight:600;color:var(--copper2);margin:.2rem 0 .8rem;letter-spacing:.04em}
+.ph .by{margin-top:.4rem}
+.nogl .stage{background:conic-gradient(from 200deg at 50% 62%,#0aa5c8,#4a5ee0,#c04bd0,#ff8a5a,#ffd66b,#3fd0a8,#0aa5c8)}
 </style>
 </head>
 <body>
@@ -325,9 +328,8 @@ article.lh{border-top:8px solid var(--copper);padding-top:1.2rem}
     <div class="titleblock" id="titleblock">
       <div class="kick">שיעורי זוהר וקבלה</div>
       <h1>רזין</h1>
-      <p class="tag">הקלטות לימוד בזוהר ובדרושי האר״י, מסודרות לפי נושאים</p>
+      <p class="tag">שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא,<br>מסודרים לפי נושאים</p>
     </div>
-    <div class="verse" id="verse" aria-hidden="true"><div><p>והמשכילים יזהירו כזוהר הרקיע</p><small>דניאל יב, ג</small></div></div>
     <div class="lower" id="lower">
       <div class="stats"><b id="cnt">0</b> שיעורים · <b id="tc">0</b> נושאים</div>
       <a class="enter" href="#/topics">כניסה לשיעורים</a>
@@ -336,7 +338,7 @@ article.lh{border-top:8px solid var(--copper);padding-top:1.2rem}
 </header>
 
 <main id="view"></main>
-<footer>״והמשכילים יזהירו כזוהר הרקיע״<small>דניאל יב, ג</small></footer>
+<footer>שיעורי זוהר וקבלה מפי הרב אברהם גיא<small>רזין</small></footer>
 <nav class="tabs" id="tabs" aria-label="ניווט ראשי"><a href="#/" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M9 21V11a3 3 0 0 1 6 0v10"/></svg>בית</a><a href="#/topics" data-t="topics"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>נושאים</a><a href="#/continue" data-t="continue" id="tcont"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>המשך</a><a href="#/search" data-t="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>חיפוש</a></nav>
 <div class="mini" id="mini"><div class="in"><button class="mplay" id="mplay" data-pb="" aria-label="נגן או השהה"></button><a class="mt" id="mt" href="#/"></a><time id="mcur" data-cur="">0:00</time><input class="rg" id="mrg" type="range" min="0" max="1000" value="0" step="1" aria-label="מיקום בהקלטה"><time class="t2" id="mtot" data-tot="">0:00</time></div></div>
 
@@ -475,7 +477,7 @@ function rowHTML(it,k){
 }
 function home(scrollTo){
  const last=ST.last&&BYID[ST.last];
- view.innerHTML=`<section class="sec" id="topics"><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><div class="strip">${T.map(t=>`<i style="background:${col(t)}"></i>`).join('')}</div><p class="lead">בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
+ view.innerHTML=`<section class="sec" id="topics"><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><div class="strip">${T.map(t=>`<i style="background:${col(t)}"></i>`).join('')}</div><p class="lead">שיעורי זוהר וקבלה מפי הרב אברהם גיא. בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
  ${last?`<a class="cont" href="#/l/${last.id}"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><div><small>להמשיך מאיפה שעצרתם</small><b>${esc(last.title)}</b></div></a>`:''}
  <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}" style="--copper:${col(t)}"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
  if(scrollTo)requestAnimationFrame(()=>$('#topics').scrollIntoView({behavior:RM?'auto':'smooth'}));
@@ -485,7 +487,7 @@ function topicPage(i){
  const its=ITEMS.filter(x=>x.topic===t);let k=0;
  const nxt=its.find(x=>x.audio&&AV[x.id]!==false&&!ST.done[x.id]);const first=nxt||its.find(x=>x.audio);const dn=its.filter(x=>ST.done[x.id]).length;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/topics">נושאים</a><span>/</span>${esc(t)}</div>
- <div class="ph"><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
+ <div class="ph"><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="by">שיעורים מפי הרב אברהם גיא</div><div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
  <div class="lst">${its.map(x=>rowHTML(x,x.kind==='p'?0:++k)).join('')}</div>`;
  paintAvail();
 }
@@ -495,7 +497,7 @@ function lessonPage(id){
  const prev=s[i-1],next=s[i+1];
  const lessons=s.filter(x=>x.kind!=='p');const num=it.kind==='p'?'':lessons.indexOf(it)+1;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/t/${ti}">${esc(it.topic)}</a><span>/</span>${esc(it.title)}</div>
- <div class="lw"><article class="lh"><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><h1>${esc(it.title)}</h1>
+ <div class="lw"><article class="lh"><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><div class="by">מפי הרב אברהם גיא</div><h1>${esc(it.title)}</h1>
  ${it.audio?`<div class="pcard" data-id="${it.id}"><div class="ctl"><button class="pbtn" data-pb="${it.id}" aria-label="נגן או השהה">${SVG_PL}</button><button class="skip" data-skip="-15">-15s</button><button class="skip" data-skip="15">+15s</button><button class="skip rate" id="rate" title="מהירות">${rate}×</button></div><div class="seek"><time data-cur="${it.id}">0:00</time><input class="rg" data-rg="${it.id}" type="range" min="0" max="1000" value="0" aria-label="מיקום בהקלטה"><time data-tot="${it.id}">${ST.dur[it.id]?fmt(ST.dur[it.id]):'0:00'}</time></div><div class="pmsg"></div><button class="mark${ST.done[it.id]?' on':''}" id="mark">${ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי'}</button></div>`:''}
  ${it.kind==='p'&&it.text?`<div class="arm">${esc(it.text)}</div>`:''}
  <section class="sumbox"><h2>מה נאמר בשיעור</h2>${sumHTML(it)}</section>
@@ -571,7 +573,7 @@ Promise.all([
 }).catch(e=>{console.error(e);view.innerHTML='<div class="empty">לא הצלחנו לטעון את השיעורים. נסו לרענן.</div>'});
 
 /* ================= hero ================= */
-const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),verse=$('#verse');
+const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower');
 let target=0,P=0;
 function readScroll(){
   if(document.body.classList.contains('app')){target=0;document.body.classList.remove('hero-top');return}
@@ -586,8 +588,6 @@ function ui(p){
   const f=1-smooth(.03,.2,p);
   tb.style.opacity=f;tb.style.transform=`translateY(${(-50*(1-f)).toFixed(1)}px) scale(${(1+.1*(1-f)).toFixed(3)})`;
   lower.style.opacity=1-smooth(.02,.14,p);
-  const v=smooth(.42,.58,p)*(1-smooth(.78,.9,p));
-  verse.style.opacity=v;verse.style.transform=`scale(${(.96+.06*smooth(.4,.9,p)).toFixed(3)})`;
 }
 const cv=$('#tunnel');
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
@@ -597,16 +597,20 @@ uniform vec2 uRes,uM;uniform float uT,uP;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float sdBox(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
 float sdArch(vec2 p){p.x=abs(p.x);return min(sdBox(p-vec2(0.,.9),vec2(1.,.9)),length(p-vec2(0.,1.8))-1.);}
+vec3 pal(float t){return .5+.5*cos(6.2831*(t+vec3(.55,.70,.85)));}
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
   float asp=uRes.x/uRes.y;
   float zoom=asp<.9?2.7:1.75;
   vec2 cam=uM*vec2(.22,.1);
+  float T=uT;
+  uv+=vec2(sin(uv.y*5.+T*.35)+sin(uv.y*11.-T*.5)*.4,cos(uv.x*4.+T*.3)+cos(uv.x*9.+T*.45)*.4)*.011;
   float rr=length(uv*vec2(1.,1.05)-vec2(0.,.03));
-  vec3 glowC=vec3(1.,1.,1.),sky=vec3(.62,.80,.94),deep=vec3(.00,.20,.38);
-  vec3 col=mix(vec3(.00,.36,.60),glowC,exp(-rr*3.6))+glowC*exp(-rr*10.)*.6;
-  float travel=uP*6.+uT*.02;
+  float travel=uP*6.+T*.03;
   float base=fract(travel);
+  vec3 col=pal(rr*1.6-T*.03+travel*.1)*.8+.1;
+  col=mix(col,vec3(1.,.96,.82),exp(-rr*6.5));
+  col+=pal(rr*3.-T*.1)*exp(-pow((rr-.11-.02*sin(T*.7))/.02,2.))*.7;
   for(int j=0;j<12;j++){
     float fj=float(j);
     float z=(12.-fj-base)*.85+.7;
@@ -614,18 +618,22 @@ void main(){
     float d=sdArch(p);
     float aa=zoom*z/uRes.y*1.4;
     float m=smoothstep(-aa,aa,d);
-    float fog=1.-exp(-(z-.7)*.17);
-    vec3 wall=mix(vec3(.01,.42,.66),vec3(.10,.62,.82),fog);
-    wall=mix(wall,vec3(.70,.93,.98),exp(-max(d,0.)*2.2)*.28*(1.-fog*.6));
-    float ln=exp(-pow((d-.17)/(aa*1.2+.008),2.))*.5+exp(-pow((d-.36)/(aa*1.2+.008),2.))*.25;
-    wall=mix(wall,deep,ln*(1.-fog)*.45);
+    float fog=1.-exp(-(z-.7)*.15);
+    float hue=fj*.13+travel*.13+T*.02;
+    vec3 wc=mix(pal(hue),vec3(.02,.48,.74),.1);wc=clamp((wc-.5)*1.25+.5,0.,1.);
+    float bands=.5+.5*sin(d*15.-T*.7+fj*1.3);
+    vec3 wall=wc*(.62+.38*bands);
+    float st=exp(-pow((d-.30)/(aa*1.4+.016),2.));
+    wall=mix(wall,pal(hue+.42)*.95+.12,st*.75);
+    wall=mix(wall,pal(hue+.2)*.9+.2,exp(-max(d,0.)*3.)*.28);
+    wall=mix(wall,vec3(.9,.95,1.),fog*.22);
     float fade=smoothstep(.7,1.35,z);
     col=mix(col,wall,m*fade);
     float rim=exp(-pow(d/(aa*1.6+.012),2.));
-    col=mix(col,vec3(1.),rim*fade*(1.-fog*.5)*.75);
+    col+=(pal(hue+.55)*.8+.35)*rim*fade*(1.-fog*.45)*.85;
   }
-  col*=1.-.14*dot(uv,uv);
-  col+=(h21(gl_FragCoord.xy+floor(uT*24.))-.5)*.02;
+  col*=1.-.12*dot(uv,uv);
+  col+=(h21(gl_FragCoord.xy+floor(uT*24.))-.5)*.025;
   col=mix(col,vec3(1.),smoothstep(.8,.98,uP));
   gl_FragColor=vec4(clamp(col,0.,1.),1.);
 }`;
