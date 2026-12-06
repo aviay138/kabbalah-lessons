@@ -5,91 +5,128 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שערי אור · שיעורי קבלה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500;900&family=Heebo:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500&family=Secular+One&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#e8c26a;--gold2:#fff1c1;--ink:#05030f;--violet:#2a1458;--rose:#7a3fb0;--teal:#3fd0c9}
-*{box-sizing:border-box;margin:0}
+:root{--g1:#fff3c4;--g2:#f0cd6e;--g3:#c8932e;--g4:#7a531a;--ink:#04020c;--v1:#12072e;--v2:#2b1263;--v3:#5a2ea6;--cy:#6fe7e0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 50% 0%,#241047 0%,#0b0620 45%,var(--ink) 100%) fixed;color:#efe6d0;font-family:Heebo,sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden}
-canvas#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main,header,footer{position:relative;z-index:1}
-header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem}
-.ein{font-family:'Frank Ruhl Libre',serif;letter-spacing:.5em;color:var(--gold);opacity:.7;font-size:.9rem;margin-bottom:.5rem}
-h1{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:clamp(3rem,9vw,6.5rem);line-height:1.1;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#9a6a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(232,194,106,.35))}
-.sub{font-size:1.15rem;color:#cdbfe6;margin-top:.5rem}
-.tree{width:min(86vw,440px);margin:1.5rem auto 0;filter:drop-shadow(0 0 30px rgba(232,194,106,.25))}
-.tree .path{stroke:var(--gold);stroke-opacity:.35;stroke-width:1.2;fill:none;stroke-dasharray:4 5;animation:flow 14s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-90}}
-.tree .sef{cursor:pointer;transition:.4s}
-.tree .sef circle.core{fill:url(#g);stroke:var(--gold2);stroke-width:1.5}
-.tree .sef circle.halo{fill:none;stroke:var(--gold);stroke-opacity:.3;animation:pulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.tree .sef:hover{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
-.tree text{font-family:'Frank Ruhl Libre',serif;fill:var(--gold2);font-size:11px;text-anchor:middle;pointer-events:none}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.5);opacity:0}}
-.down{margin-top:1.5rem;color:var(--gold);text-decoration:none;font-family:'Frank Ruhl Libre',serif;font-size:1.1rem;border:1px solid rgba(232,194,106,.4);padding:.5rem 1.8rem;border-radius:99px;backdrop-filter:blur(6px);transition:.3s}
-.down:hover{background:rgba(232,194,106,.12);box-shadow:0 0 25px rgba(232,194,106,.3)}
-section{max-width:900px;margin:0 auto;padding:4rem 1.2rem}
-h2{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:2.2rem;color:var(--gold);text-align:center;margin-bottom:.4rem}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 2rem;width:60%}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2rem}
-.chip{background:rgba(42,20,88,.5);border:1px solid rgba(232,194,106,.35);color:var(--gold2);padding:.3rem 1rem;border-radius:99px;cursor:pointer;font:inherit;transition:.3s}
-.chip:hover,.chip.on{background:rgba(232,194,106,.2);box-shadow:0 0 18px rgba(232,194,106,.3)}
-.card{position:relative;background:linear-gradient(145deg,rgba(60,28,112,.45),rgba(10,6,30,.7));border:1px solid rgba(232,194,106,.3);border-radius:18px;padding:1.6rem 1.6rem 1.4rem;margin-bottom:1.6rem;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 0 40px rgba(122,63,176,.12)}
-.card::before{content:"✦";position:absolute;top:.6rem;left:1rem;color:var(--gold);opacity:.6}
-.card h3{font-family:'Frank Ruhl Libre',serif;font-size:1.5rem;color:var(--gold2);font-weight:500}
-.meta{font-size:.85rem;color:var(--teal);margin-bottom:.8rem}
-audio{width:100%;margin:.6rem 0;filter:sepia(.6) hue-rotate(10deg) saturate(1.4)}
-.card ul{padding-right:1.2rem}
-.card li{margin:.3rem 0}
-.empty{text-align:center;color:#b9a9d9;padding:3rem 1rem;border:1px dashed rgba(232,194,106,.35);border-radius:18px}
-.empty .big{font-family:'Frank Ruhl Libre',serif;font-size:3.4rem;color:var(--gold);opacity:.8;animation:pulse2 5s ease-in-out infinite}
-@keyframes pulse2{50%{opacity:.35;text-shadow:0 0 30px var(--gold)}}
-footer{text-align:center;padding:3rem 1rem 4rem;color:#8d7fb0;font-size:.9rem}
+body{background:var(--ink);color:#f1e8d2;font-family:Heebo,sans-serif;font-weight:300;line-height:1.85;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(ellipse 80% 60% at 50% -10%,#3a1a7a 0%,transparent 60%),
+ radial-gradient(ellipse 60% 50% at 10% 70%,#1d0b4a 0%,transparent 60%),
+ radial-gradient(ellipse 60% 50% at 95% 90%,#2a0f4d 0%,transparent 60%),var(--ink)}
+.mand{position:fixed;left:50%;top:50%;width:min(160vmin,1400px);height:min(160vmin,1400px);margin:calc(min(160vmin,1400px)/-2) 0 0 calc(min(160vmin,1400px)/-2);z-index:0;opacity:.16;animation:spin 240s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+canvas#fx{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+.wrap{position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap;padding:.7rem 1rem;background:linear-gradient(180deg,rgba(4,2,12,.92),rgba(4,2,12,.55));backdrop-filter:blur(10px);border-bottom:1px solid rgba(240,205,110,.2)}
+nav a{color:var(--g2);text-decoration:none;font-family:'Frank Ruhl Libre',serif;font-size:1rem;padding:.2rem .9rem;border-radius:99px;transition:.3s}
+nav a:hover{background:rgba(240,205,110,.14);box-shadow:0 0 18px rgba(240,205,110,.3)}
+header{min-height:92vh;display:grid;place-items:center;text-align:center;padding:2rem 1rem 3rem}
+.eyebrow{font-family:'Frank Ruhl Libre',serif;font-size:1rem;letter-spacing:.7em;color:var(--g2);opacity:.75}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:clamp(4rem,14vw,9.5rem);line-height:1;margin:.3rem 0;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 38%,var(--g3) 62%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(240,205,110,.4))}
+.tag{font-family:'Frank Ruhl Libre',serif;font-size:clamp(1.05rem,2.6vw,1.45rem);color:#d8c9f2;font-weight:300}
+.treebox{position:relative;width:min(92vw,520px);margin:1rem auto 0}
+.treebox svg{width:100%;height:auto;display:block;overflow:visible}
+.pth{stroke:url(#gl);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-dasharray:3 7;animation:dash 18s linear infinite;opacity:.8}
+@keyframes dash{to{stroke-dashoffset:-200}}
+.orb .halo{fill:url(#hal);animation:br 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes br{50%{transform:scale(1.25);opacity:.6}}
+.orb .core{fill:url(#sph);stroke:var(--g1);stroke-width:1.2}
+.orb text{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:12.5px;fill:#25103f;text-anchor:middle;pointer-events:none}
+.orb{cursor:pointer;transition:transform .35s;transform-box:fill-box;transform-origin:center}
+.orb:hover{transform:scale(1.18)}
+.cta{display:inline-block;margin-top:1.6rem;padding:.8rem 2.6rem;font-family:'Frank Ruhl Libre',serif;font-size:1.2rem;font-weight:500;color:#1b0b33;text-decoration:none;border-radius:99px;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 0 0 1px rgba(255,243,196,.5),0 10px 40px rgba(240,205,110,.35);transition:.3s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #fff,0 16px 55px rgba(240,205,110,.6)}
+.stats{display:flex;gap:2.5rem;justify-content:center;margin-top:2rem;color:var(--g2);font-family:'Frank Ruhl Libre',serif}
+.stats b{display:block;font-size:2rem;font-weight:900;line-height:1}
+.stats span{font-size:.85rem;opacity:.7;font-family:Heebo}
+section{max-width:960px;margin:0 auto;padding:4.5rem 1.2rem 1rem}
+.shead{text-align:center;margin-bottom:2.2rem}
+.num{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#25103f;background:radial-gradient(circle at 35% 30%,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 0 30px rgba(240,205,110,.5);margin-bottom:.6rem}
+h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(1.9rem,5vw,2.8rem);background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.orn{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.4rem;color:var(--g2);opacity:.8}
+.orn i{height:1px;width:min(26vw,180px);background:linear-gradient(90deg,transparent,var(--g2))}
+.orn i:last-child{transform:scaleX(-1)}
+.sdesc{color:#c5b6e4;margin-top:.5rem}
+.card{position:relative;margin:0 0 1.2rem;padding:1.3rem 1.5rem 1.2rem;border-radius:20px;background:linear-gradient(150deg,rgba(78,38,150,.38),rgba(12,6,34,.82));border:1px solid rgba(240,205,110,.28);box-shadow:0 14px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,243,196,.12),inset 0 0 50px rgba(110,60,190,.12);backdrop-filter:blur(10px);transition:.35s}
+.card:hover{transform:translateY(-3px);border-color:rgba(240,205,110,.6);box-shadow:0 18px 60px rgba(0,0,0,.6),0 0 40px rgba(240,205,110,.14)}
+.card::before,.card::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--g2);opacity:.7}
+.card::before{top:9px;right:9px;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
+.card::after{bottom:9px;left:9px;border-width:0 0 2px 2px;border-radius:0 0 0 8px}
+.ch{display:flex;gap:1rem;align-items:center}
+.idx{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1rem;color:var(--g1);border:1px solid var(--g2);background:rgba(240,205,110,.08)}
+.card h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.3rem;line-height:1.4;color:var(--g1)}
+audio{width:100%;margin-top:.9rem;height:42px;border-radius:99px;color-scheme:dark}
+.pass{padding:0;overflow:hidden}
+.pass img{display:block;width:100%;height:auto;border-bottom:1px solid rgba(240,205,110,.4)}
+.pass .in{padding:1.4rem 1.6rem 1.5rem}
+.ref{color:var(--cy);font-size:.9rem;letter-spacing:.05em}
+.arm{font-family:'Frank Ruhl Libre',serif;font-size:1.28rem;line-height:2.05;color:#fbf2d6;margin-top:.9rem;padding:1rem 1.2rem;border-radius:14px;background:rgba(0,0,0,.28);border-right:3px solid var(--g2)}
+.empty{text-align:center;color:#b9a9d9;padding:2rem}
+footer{text-align:center;padding:5rem 1rem 5rem;color:var(--g2);font-family:'Frank Ruhl Libre',serif;font-size:1.3rem;opacity:.85}
+footer small{display:block;color:#8d7fb0;font-family:Heebo;font-size:.85rem;margin-top:.5rem}
+.rev{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
+<div class="bg"></div>
+<svg class="mand" viewBox="-300 -300 600 600" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#c8932e"/></linearGradient></defs><g id="mg2" fill="none" stroke="url(#mg)" stroke-width=".7"></g></svg>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<nav id="nav"></nav>
 <header>
-  <div class="ein">אין סוף</div>
-  <h1>שערי אור</h1>
-  <p class="sub">שיעורי קבלה · הקלטות וסיכומים לפי נושאים</p>
-  <svg class="tree" viewBox="0 0 300 420" id="tree" aria-label="עץ החיים"></svg>
-  <a class="down" href="#lessons">כניסה לשיעורים</a>
+  <div>
+    <div class="eyebrow">אין סוף · אור</div>
+    <h1>שערי אור</h1>
+    <p class="tag">שיעורי קבלה · זוהר, שער מאמרי רשב״י ודרושים</p>
+    <div class="treebox"><svg viewBox="0 0 300 430" id="tree" aria-label="עץ החיים"></svg></div>
+    <div class="stats"><div><b id="cnt">0</b><span>שיעורים</span></div><div><b id="tc">0</b><span>שערים</span></div></div>
+    <a class="cta" href="#s0">כניסה לשיעורים</a>
+  </div>
 </header>
-<main>
-<section id="lessons">
-  <h2>השיעורים</h2><div class="rule"></div>
-  <div class="chips" id="chips"></div>
-  <div id="list"></div>
-</section>
-</main>
-<footer>״והמשכילים יזהירו כזוהר הרקיע״</footer>
+<main id="main"></main>
+<footer>״והמשכילים יזהירו כזוהר הרקיע״<small>דניאל יב, ג</small></footer>
+</div>
 <script>
-// stars
-const c=document.getElementById('stars'),x=c.getContext('2d');let S=[];
-function rs(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:150},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.2,p:Math.random()*6}))}
+// sacred geometry: flower of life
+(function(){const g=document.getElementById('mg2');let h='';const r=40;
+const pts=[[0,0]];for(let k=0;k<6;k++){const a=k*Math.PI/3;pts.push([r*Math.cos(a),r*Math.sin(a)])}
+for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;pts.push([r*1.732*Math.cos(a),r*1.732*Math.sin(a)]);const b=k*Math.PI/3;pts.push([2*r*Math.cos(b),2*r*Math.sin(b)])}
+pts.forEach(p=>h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>`);
+[100,150,200,250,290].forEach(q=>h+=`<circle r="${q}" stroke-dasharray="2 6"/>`);
+for(let k=0;k<12;k++){const a=k*Math.PI/6;h+=`<line x1="0" y1="0" x2="${290*Math.cos(a)}" y2="${290*Math.sin(a)}" opacity=".5"/>`}
+g.innerHTML=h})();
+// particles of light and letters
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let P=[];const LET='אבגדהוזחטיכלמנסעפצקרשת';
+function rs(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:Math.min(90,innerWidth/12|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,s:Math.random()*.4+.1,r:Math.random()*1.6+.3,t:Math.random()*9,l:Math.random()<.22?LET[Math.random()*LET.length|0]:null,z:Math.random()*14+12}))}
 rs();addEventListener('resize',rs);
-(function f(t){x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha=.3+.7*Math.abs(Math.sin(t/1500+s.p));x.fillStyle='#fff1c1';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}requestAnimationFrame(f)})(0);
+(function f(t){cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.y-=p.s;if(p.y<-20){p.y=cv.height+20;p.x=Math.random()*cv.width}const a=.25+.55*Math.abs(Math.sin(t/1800+p.t));cx.globalAlpha=a;
+ if(p.l){cx.font=p.z+'px "Frank Ruhl Libre",serif';cx.fillStyle='#f0cd6e';cx.fillText(p.l,p.x,p.y)}else{cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}}
+ requestAnimationFrame(f)})(0);
 // tree of life
-const N=[["כתר",150,30],["חכמה",225,90],["בינה",75,90],["חסד",225,170],["גבורה",75,170],["תפארת",150,200],["נצח",225,280],["הוד",75,280],["יסוד",150,330],["מלכות",150,395]];
-const P=[[0,1],[0,2],[0,5],[1,2],[1,3],[1,5],[2,4],[2,5],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8],[8,9],[6,9],[7,9]];
-let h='<defs><radialGradient id="g"><stop offset="0" stop-color="#fff1c1"/><stop offset=".6" stop-color="#e8c26a" stop-opacity=".55"/><stop offset="1" stop-color="#7a3fb0" stop-opacity=".7"/></radialGradient></defs>';
-P.forEach(([a,b])=>h+=`<line class="path" x1="${N[a][1]}" y1="${N[a][2]}" x2="${N[b][1]}" y2="${N[b][2]}"/>`);
-N.forEach(([n,px,py],i)=>h+=`<g class="sef" data-n="${n}"><circle class="halo" cx="${px}" cy="${py}" r="17" style="animation-delay:${i*.4}s"/><circle class="core" cx="${px}" cy="${py}" r="17"/><text x="${px}" y="${py+4}">${n}</text></g>`);
-document.getElementById('tree').innerHTML=h;
-// lessons
-let L=[],cur=null;
-const list=document.getElementById('list'),chips=document.getElementById('chips');
-function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
-function render(){
-  const T=[...new Set(L.map(l=>l.topic).filter(Boolean))];
-  chips.innerHTML=T.length?['הכל',...T].map(t=>`<button class="chip ${(cur||'הכל')===t?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join(''):'';
-  const V=L.filter(l=>!cur||cur==='הכל'||l.topic===cur);
-  list.innerHTML=V.length?V.map(l=>`<article class="card"><h3>${esc(l.title)}</h3><div class="meta">${esc(l.topic||'')}${l.date?' · '+esc(l.date):''}</div><audio controls preload="none" src="${esc(l.audio)}"></audio>${l.summary?`<div>${l.summary.map?'<ul>'+l.summary.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p>'+esc(l.summary)+'</p>'}</div>`:''}</article>`).join(''):`<div class="empty"><div class="big">א</div><p>השער עוד נפתח. השיעורים הראשונים יעלו כאן בקרוב.</p></div>`;
-}
-chips.onclick=e=>{const t=e.target.dataset.t;if(t){cur=t;render()}};
-document.getElementById('tree').onclick=e=>{const g=e.target.closest('.sef');if(g){document.getElementById('lessons').scrollIntoView()}};
-fetch('lessons.json?'+Date.now()).then(r=>r.json()).then(d=>{L=d.lessons||[];render()}).catch(render);
+const N=[["כתר",150,32],["חכמה",232,92],["בינה",68,92],["חסד",232,178],["גבורה",68,178],["תפארת",150,212],["נצח",232,298],["הוד",68,298],["יסוד",150,342],["מלכות",150,408]];
+const E=[[0,1],[0,2],[0,5],[1,2],[1,3],[1,5],[2,4],[2,5],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8],[8,9],[6,9],[7,9]];
+let th='<defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#c8932e"/></linearGradient><radialGradient id="hal"><stop offset="0" stop-color="#f0cd6e" stop-opacity=".7"/><stop offset="1" stop-color="#f0cd6e" stop-opacity="0"/></radialGradient><radialGradient id="sph" cx=".35" cy=".3"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#f0cd6e"/><stop offset="1" stop-color="#a8741e"/></radialGradient></defs>';
+E.forEach(([a,b])=>th+=`<line class="pth" x1="${N[a][1]}" y1="${N[a][2]}" x2="${N[b][1]}" y2="${N[b][2]}"/>`);
+N.forEach(([n,x,y],i)=>th+=`<g class="orb" data-i="${i}"><circle class="halo" cx="${x}" cy="${y}" r="34" style="animation-delay:${i*.45}s"/><circle class="core" cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y+4.2}">${n}</text></g>`);
+document.getElementById('tree').innerHTML=th;
+// content
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const ORDER=["זוהר נח","הקדמת הזוהר","זוהר בראשית","שער מ\"ן ומ\"ד","רמזים למצוות התורה","מעלות התורה וסיפורי רשב\"י","שאו מרום עיניכם","דרושי חגים"];
+const DESC={"זוהר נח":"קטעי זוהר מפרשת נח, עם איור","הקדמת הזוהר":"מאמר האותיות","זוהר בראשית":"זוהר פרשת בראשית, דפים טו עד יז","שער מ\"ן ומ\"ד":"שער מאמרי רשב\"י, דרושים ז עד יג","רמזים למצוות התורה":"הרמז למצוות שבתורה בפסוק הראשון","מעלות התורה וסיפורי רשב\"י":"מאמרים וסיפורים על רבי שמעון וחבריו","שאו מרום עיניכם":"מאמר שאו מרום עיניכם","דרושי חגים":"ראש השנה, יום הכיפורים וחנוכה"};
+Promise.all([fetch('lessons.json?'+Date.now()).then(r=>r.json()),fetch('passages.json?'+Date.now()).then(r=>r.json()).catch(()=>[])]).then(([d,ps])=>{
+ const L=d.lessons||[];document.getElementById('cnt').textContent=L.length+ps.length;
+ const groups={};ps.forEach(p=>(groups["זוהר נח"]=groups["זוהר נח"]||[]).push({p}));
+ L.forEach(l=>(groups[l.topic]=groups[l.topic]||[]).push({l}));
+ const T=ORDER.filter(t=>groups[t]);document.getElementById('tc').textContent=T.length;
+ document.getElementById('nav').innerHTML=T.map((t,i)=>`<a href="#s${i}">${esc(t)}</a>`).join('');
+ const heb='אבגדהוזחטי';
+ document.getElementById('main').innerHTML=T.map((t,i)=>`<section id="s${i}" class="rev"><div class="shead"><div class="num">${heb[i]||i+1}</div><h2>${esc(t)}</h2><div class="orn"><i></i>✦<i></i></div><div class="sdesc">${esc(DESC[t]||'')}</div></div>${groups[t].map((x,j)=>x.p?`<article class="card pass"><img src="${esc(x.p.image)}" alt="" onerror="this.remove()"><div class="in"><div class="ref">${esc(x.p.ref)}</div><h3>${esc(x.p.title)}</h3><div class="arm">${esc(x.p.text)}</div></div></article>`:`<article class="card"><div class="ch"><div class="idx">${j+1}</div><h3>${esc(x.l.title)}</h3></div><audio controls preload="none" src="${esc(x.l.audio)}" onerror="this.outerHTML='<div class=ref style=margin-top:.8rem>ההקלטה בהעלאה</div>'"></audio></article>`).join('')}</section>`).join('')||'<div class="empty">בקרוב</div>';
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+ document.getElementById('tree').onclick=e=>{const g=e.target.closest('.orb');if(g){const i=Math.min(+g.dataset.i,T.length-1);document.getElementById('s'+i)?.scrollIntoView()}};
+});
 </script>
 </body>
 </html>
