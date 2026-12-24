@@ -433,8 +433,8 @@ h1,.titleblock h1{font-weight:900;font-size:calc(var(--u)*176);line-height:.92;l
 .htheme,.htheme:hover{background:#06263a;backdrop-filter:none}
 .arrive b{font-weight:900;color:var(--bone)}.arrive em{color:var(--bone)}
 .brand{font-weight:900}
-.nm{display:flex;align-items:center;justify-content:center;gap:1.3rem}
-.arches{--h:clamp(5.4rem,22vw,10.5rem);flex:0 0 auto;display:block;height:var(--h);width:calc(var(--h)*.923)}.arches stop{stop-color:#2b9cc6}.arches .s2{stop-opacity:0}
+.sec.hd>.arches{position:absolute;z-index:1;left:0;top:-5.9rem;width:clamp(6.6rem,30.5vw,13rem);height:auto;aspect-ratio:120/190;pointer-events:none}.arches stop{stop-color:#2b9cc6}.arches .s2{stop-opacity:0}
+body.app .sec.hd>.arches{top:.9rem;width:clamp(4rem,16.5vw,8rem)}
 html[data-theme=dark] .arches stop{stop-color:#6cc7e6}
 .archdeco{display:none!important}
 .kick3,.strip,.sec h2::after,.sec h2::before{display:none!important}
@@ -518,7 +518,7 @@ html[data-theme=dark] .enter,html[data-theme=dark] .ph .btn{color:#06263a}
             <h1>רזין</h1>
       <p class="tag">שיעורי זוהר וקבלה מפי הרב אברהם גיא</p>
     </div>
-    <div class="arrive" id="arrive"><div class="nm"><b>רזין</b><svg class="arches" viewBox="0 0 120 130" width="83" height="90" aria-hidden="true"><defs><linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="130"><stop offset=".55" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs><g fill="none" stroke="url(#ag)" stroke-width="2.6"><path d="M40 130V58a20 20 0 0 1 40 0V130" opacity="1"/><path d="M28 130V58a32 32 0 0 1 64 0V130" opacity="0.85"/><path d="M16 130V58a44 44 0 0 1 88 0V130" opacity="0.65"/><path d="M4 130V58a56 56 0 0 1 112 0V130" opacity="0.45"/></g></svg></div><span>שיעורי זוהר וקבלה מפי הרב אברהם גיא</span><em>הנושאים למטה</em></div>
+    <div class="arrive" id="arrive"><b>רזין</b><span>שיעורי זוהר וקבלה מפי הרב אברהם גיא</span><em>הנושאים למטה</em></div>
     <div class="lower" id="lower">
       <div class="stats"><b id="cnt">0</b> שיעורים · <b id="tc">0</b> נושאים</div>
       <a class="enter" href="#/topics">כניסה לשיעורים</a>
@@ -738,7 +738,7 @@ function rowHTML(it,k){
 }
 function home(scrollTo){
  const last=ST.last&&BYID[ST.last];
- view.innerHTML=`<section class="sec hd" id="topics"><i class="archdeco big"></i><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><p class="lead">שיעורי זוהר וקבלה מפי הרב אברהם גיא. בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
+ view.innerHTML=`<section class="sec hd" id="topics"><svg class="arches" viewBox="0 0 120 190" width="140" height="222" aria-hidden="true"><defs><linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="190"><stop offset=".5" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs><g fill="none" stroke="url(#ag)" stroke-width="2.2"><path d="M40 190V58a20 20 0 0 1 40 0V190" opacity="1"/><path d="M28 190V58a32 32 0 0 1 64 0V190" opacity="0.85"/><path d="M16 190V58a44 44 0 0 1 88 0V190" opacity="0.65"/><path d="M4 190V58a56 56 0 0 1 112 0V190" opacity="0.45"/></g></svg><h2>הנושאים</h2><p class="lead">שיעורי זוהר וקבלה מפי הרב אברהם גיא. בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
  ${last?`<a class="cont" href="#/l/${last.id}"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><div><small>להמשיך מאיפה שעצרתם</small><b>${esc(last.title)}</b></div></a>`:''}
  <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}" style="--c:${col(t)}"><span class="gate" style="background-image:url(${ART(t)})"></span><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span class="${dn?'dn':''}">${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
  if(scrollTo)requestAnimationFrame(()=>$('#topics').scrollIntoView({behavior:RM?'auto':'smooth'}));
