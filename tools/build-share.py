@@ -4,7 +4,7 @@ and the summary text, plus sitemap.xml. Run after changing lessons.json:
     python3 tools/build-share.py
 """
 import json, os, re, html
-BASE = "https://aviay138.github.io/kabbalah-lessons/"
+BASE = "https://razin.avihaydigital.com/"
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(root, "lessons.json"), encoding="utf-8"))
 def clean(s):
