@@ -30,8 +30,8 @@ for l in d["lessons"]:
 <meta property="og:type" content="article"><meta property="og:site_name" content="רזין">
 <meta property="og:title" content="{html.escape(title, quote=True)} · רזין">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
-<meta property="og:image" content="{BASE}icons/icon-512.png"><meta property="og:locale" content="he_IL">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="{BASE}l/{l['id']}.html"><meta property="og:image" content="{BASE}img/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
 <script>location.replace('../#/l/{l['id']}')</script></head>
 <body><h1>{html.escape(title)}</h1><p>{html.escape(desc)}</p>{body}
 <p><a href="../#/l/{l['id']}">לשיעור באתר רזין</a></p></body></html>"""
