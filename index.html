@@ -416,14 +416,14 @@ html .bar .chip{padding:.35rem .45rem;font-size:.86rem}
 /* ===== surreal gates + swiss order ===== */
 h1,h2,.card h3,.ph h1,.lh h1,.snum{font-family:var(--logo)}
 .hero{background:#087a9c}.stage{--u:min(100vw/390,100svh/844);--cx:50%;background:#087a9c}
-.nogl #tunnel{display:block}.nogl .stage{background:#087a9c}.archf{display:none!important}
+.nogl #tunnel{display:block}.nogl .stage{background:#087a9c}.archf{display:none!important}html:not(.nogl) .door{display:none}
 .titleblock::before,.lower::before{display:none}
 .titleblock{top:calc(var(--u)*46)}
 h1,.titleblock h1{font-weight:900;font-size:calc(var(--u)*176);line-height:.92;letter-spacing:-.02em;margin:0;text-shadow:none}
-.tag,.stats,.stats b,.verse p{text-shadow:none}
+.stats,.stats b,.verse p{text-shadow:none}.tag{text-shadow:0 1px 10px rgba(3,20,50,.9),0 0 3px rgba(3,20,50,.8)}
 .tag{font-size:calc(var(--u)*18);line-height:1.45;margin-top:calc(var(--u)*12)}
 .door{position:absolute;left:50%;bottom:0;width:calc(var(--u)*250);height:calc(var(--u)*480);margin-left:calc(var(--u)*-125);border-radius:999px 999px 0 0;background:url(img/art/gate.webp) 50% 40%/cover;transform-origin:50% 62%;will-change:transform}
-.walk{position:absolute;bottom:calc(var(--w)*-.125);left:calc(50% + var(--w)*.125);--w:max(var(--u)*560,34vw);width:0;height:calc(var(--w)*.7337);will-change:transform;transform-origin:0 100%;pointer-events:none}
+.walk{position:absolute;bottom:calc(var(--w)*-.2);left:calc(50% + var(--w)*.11);--w:max(var(--u)*500,32vw);width:0;height:calc(var(--w)*.7337);will-change:transform;transform-origin:0 100%;pointer-events:none}
 .walk i{position:absolute;bottom:0;width:calc(var(--w) + 1px);height:100%;left:calc(var(--w)*-.5);background:url(img/art/figures.webp) 0 0/100% 100%}
 .walk i:nth-child(1){transform:translateX(-100%) scaleX(-1)}.walk i:nth-child(3){transform:translateX(100%) scaleX(-1)}
 .lower{bottom:calc(var(--u)*24);padding:0 24px}
@@ -486,7 +486,6 @@ footer::before{background:url(img/art/gate.webp) 50% 40%/cover;border:0;opacity:
 .ph{padding:1.6rem 0 1.8rem;padding-inline-end:39%;min-height:17rem}.ph>.gate{width:35%}.ph h1{font-size:clamp(2.3rem,10.5vw,4rem)}
 .ph .acts .meta{flex-basis:100%}article.lh{padding:0}}
 html[data-theme=dark] .enter,html[data-theme=dark] .ph .btn{color:#06263a}
-@media(prefers-reduced-motion:no-preference){html:not([data-calm="1"]) .walk i{animation:glow 5s ease-in-out infinite alternate}@keyframes glow{from{filter:brightness(.97)}to{filter:brightness(1.09)}}}
 </style>
 <script>
 (() => {
@@ -884,10 +883,64 @@ function ui(p){
   walk.style.transform=`translateY(${(e*70).toFixed(1)}%) scale(${(1+e*.9).toFixed(3)})`;walk.style.opacity=1-smooth(.45,.7,p);
 }
 const cv=$('#tunnel');
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 uRes,uM;uniform float uT,uP,uK;uniform vec3 uBg;uniform sampler2D uI;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float sdBox(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+float sdArch(vec2 p){p.x=abs(p.x);return min(sdBox(p-vec2(0.,.9),vec2(1.,.9)),length(p-vec2(0.,1.8))-1.);}
+/* מעגל צבעים בלי כתום */
+uniform sampler2D uL;vec3 pal(float t){return texture2D(uL,vec2(t,.5)).rgb;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+  float asp=uRes.x/uRes.y;
+  float zoom=asp<.9?2.7:1.75;
+  vec2 cam=uM*vec2(.22,.1);
+  float T=uT;
+  uv+=vec2(sin(uv.y*5.+T*.35)+sin(uv.y*11.-T*.5)*.4,cos(uv.x*4.+T*.3)+cos(uv.x*9.+T*.45)*.4)*.011;
+  float rr=length(uv*vec2(1.,1.05)-vec2(0.,.03));
+  const float S=.4;float zf=mix(5.5,.45,uP);
+  float travel=uP*5.05/S+T*.09;
+  float base=fract(travel);
+  /* הציור שבקצה המנהרה */
+  vec2 q=uv*zoom*zf+cam+vec2(0.,1.);
+  vec3 col=mix(vec3(.05,.3,.45),texture2D(uI,abs(mod(vec2(q.x*.47+.5,q.y/2.95+.02)+1.,2.)-1.)).rgb,uK);
+  for(int j=0;j<15;j++){
+    float fj=float(j);
+    float z=zf-(fj+base)*S;if(z<.12)break;
+    vec2 p=uv*zoom*z+cam+vec2(0.,1.);
+    float d=sdArch(p);
+    float aa=zoom*z/uRes.y*1.4;
+    float m=smoothstep(-aa,aa,d);
+    float fog=1.-exp(-z*.12);
+    float hue=(fj-floor(travel))*.13+T*.02;
+    vec3 wc=mix(pal(hue),vec3(.02,.48,.74),.1);wc=clamp((wc-.5)*1.25+.5,0.,1.);
+    float bands=.5+.5*sin(d*15.-T*.7+fj*1.3);
+    vec3 wall=wc*(.62+.38*bands);
+    float st=exp(-pow((d-.30)/(aa*1.4+.016),2.));
+    wall=mix(wall,pal(hue+.42)*.95+.12,st*.75);
+    wall=mix(wall,pal(hue+.2)*.9+.2,exp(-max(d,0.)*3.)*.28);
+    wall=mix(wall,vec3(.9,.95,1.),fog*.22);
+    float fade=smoothstep(.12,.55,z);
+    col=mix(col,wall,m*fade);
+    float rim=exp(-pow(d/(aa*1.6+.012),2.));
+    col+=(pal(hue+.55)*.8+.35)*rim*fade*(1.-fog*.45)*.85;
+  }
+  col*=1.-.12*dot(uv,uv);
+  col*=mix(1.,.5,smoothstep(.04,.34,uv.y)*(1.-smoothstep(.1,.3,uP)));
+  col+=(h21(gl_FragCoord.xy+floor(uT*24.))-.5)*.025;
+  col=mix(col,uBg,smoothstep(.8,.98,uP));
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+function mk(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+let ok=!!gl,vs,fs;
+if(ok){vs=mk(gl.VERTEX_SHADER,VS);fs=mk(gl.FRAGMENT_SHADER,FS);ok=!!(vs&&fs)}
+if(!ok){document.documentElement.classList.add('nogl');
 /* שערים שטוחים שנפתחים החוצה מתוך הציור */
-const g=cv.getContext('2d'),BAND=['#087a9c','#066a93','#055f8a','#3f46b0','#6b2fa0','#3f46b0','#055f8a','#066a93'],K=1.24;
+const c2=cv.cloneNode();cv.replaceWith(c2);const g=c2.getContext('2d'),BAND=['#087a9c','#066a93','#055f8a','#3f46b0','#6b2fa0','#3f46b0','#055f8a','#066a93'],K=1.24;
 let W=0,H=0,DPR=1,vis=true,last='';
-const size=()=>{DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);last=''};
+const size=()=>{DPR=Math.min(devicePixelRatio||1,2);W=c2.clientWidth;H=c2.clientHeight;c2.width=Math.round(W*DPR);c2.height=Math.round(H*DPR);last=''};
 size();addEventListener('resize',size);
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
 function arch(cx,base,w,h){g.beginPath();g.moveTo(cx-w,base);g.lineTo(cx-w,base-h+w);g.arc(cx,base-h+w,w,Math.PI,0);g.lineTo(cx+w,base);g.closePath();g.fill()}
@@ -908,6 +961,43 @@ const t0=performance.now();
   const key=P+'|'+D.dataset.theme+'|'+W+'|'+H;if(calm()&&key===last)return;last=key;
   draw((calm()?.5:((now||t0)-t0)/1000*.16+.5)+P*4);
 })(t0);
+}
+else{
+  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const U={};['uRes','uT','uP','uM','uBg','uI','uK','uL'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  let K=0;const tex=gl.createTexture(),im=new Image();
+  gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([10,80,120,255]));
+  im.onload=()=>{gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+   for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);K=1;last=-1};
+  /* מעגל הצבעים כטקסטורה: זול לטלפון */
+  const PC=[[20,194,214],[26,117,230],[51,51,194],[133,46,204],[219,36,148],[128,87,240],[10,158,128],[184,230,87]],px=new Uint8Array(1024);
+  for(let i=0;i<256;i++){const t=i/32,k=Math.floor(t),f=smooth(0,1,t-k),a=PC[k],b=PC[(k+1)%8];for(let j=0;j<3;j++)px[i*4+j]=a[j]+(b[j]-a[j])*f;px[i*4+3]=255}
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.activeTexture(gl.TEXTURE0);
+  im.src='img/art/gate.webp';
+  let W=0,H=0;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,1.75);W=Math.round(cv.clientWidth*d);H=Math.round(cv.clientHeight*d);cv.width=W;cv.height=H;gl.viewport(0,0,W,H)};
+  size();addEventListener('resize',size);
+  const M=[0,0],MT=[0,0];
+  addEventListener('pointermove',e=>{MT[0]=e.clientX/innerWidth*2-1;MT[1]=-(e.clientY/innerHeight*2-1)},{passive:true});
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+  const t0=performance.now();let last=-1;
+  const frame=now=>{
+    requestAnimationFrame(frame);
+    P+=(target-P)*(calm()?1:.12);
+    if(Math.abs(target-P)<.0004)P=target;
+    ui(P);
+    if(!vis||document.hidden)return;
+    const dk0=D.dataset.theme==='dark'?1:0,key=P+'|'+dk0+'|'+W+'|'+H;if(calm()&&key===last)return;last=key;
+    M[0]+=(MT[0]-M[0])*.04;M[1]+=(MT[1]-M[1])*.04;
+    gl.uniform2f(U.uRes,W,H);gl.uniform1i(U.uI,0);gl.uniform1i(U.uL,1);gl.uniform1f(U.uK,K);gl.uniform1f(U.uT,calm()?3:(now-t0)/1000);gl.uniform1f(U.uP,P);{const dk=document.documentElement.dataset.theme==='dark';gl.uniform3f(U.uBg,dk?.024:1,dk?.082:1,dk?.118:1)}gl.uniform2f(U.uM,calm()?0:M[0],calm()?0:M[1]);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+  requestAnimationFrame(frame);
+}
 })();
 </script>
 </body>
