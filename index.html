@@ -433,7 +433,12 @@ h1,.titleblock h1{font-weight:900;font-size:calc(var(--u)*176);line-height:.92;l
 .htheme,.htheme:hover{background:#06263a;backdrop-filter:none}
 .arrive b{font-weight:900;color:var(--bone)}.arrive em{color:var(--bone)}
 .brand{font-weight:900}
-.archdeco,.kick3,.strip,.sec h2::after,.sec h2::before{display:none!important}
+.arches{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:9;-webkit-mask:linear-gradient(#000 62%,transparent 97%);mask:linear-gradient(#000 62%,transparent 97%)}
+.arrive{isolation:isolate}.arrive span{max-width:9.5em;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){html:not([data-calm="1"]) .arches path{animation:gate 4s linear infinite;animation-delay:calc(var(--i)*.25s - 4s)}@keyframes gate{0%,55%,100%{opacity:.62}20%{opacity:1}}}
+#topics .archdeco.big{display:block!important;opacity:1;width:min(38vw,17rem);height:min(30.4vw,13.6rem);top:2.2rem;background:linear-gradient(to left,#1a75e6,#852ecc 40%,#db2494 65%,#14c2d6)}
+@media(max-width:820px){#topics .archdeco.big{display:none!important}}
+.kick3,.strip,.sec h2::after,.sec h2::before{display:none!important}
 #topics.sec{padding-top:3rem}
 #topics.sec>h2{font-size:clamp(3.2rem,9vw,6rem);letter-spacing:-.02em}
 .sec .lead{color:var(--bone)}
@@ -514,7 +519,7 @@ html[data-theme=dark] .enter,html[data-theme=dark] .ph .btn{color:#06263a}
             <h1>רזין</h1>
       <p class="tag">שיעורי זוהר וקבלה מפי הרב אברהם גיא</p>
     </div>
-    <div class="arrive" id="arrive"><b>רזין</b><span>שיעורי זוהר וקבלה מפי הרב אברהם גיא</span><em>הנושאים למטה</em></div>
+    <div class="arrive" id="arrive"><svg class="arches" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M73 844V552a122 122 0 0 1 244 0V844" stroke="#14c2d6" style="--i:0"/><path d="M48 844V552a147 147 0 0 1 294 0V844" stroke="#1a75e6" style="--i:1"/><path d="M23 844V552a172 172 0 0 1 344 0V844" stroke="#5a5af0" style="--i:2"/><path d="M-2 844V552a197 197 0 0 1 394 0V844" stroke="#9a45e0" style="--i:3"/><path d="M-27 844V552a222 222 0 0 1 444 0V844" stroke="#db2494" style="--i:4"/><path d="M-52 844V552a247 247 0 0 1 494 0V844" stroke="#8057f0" style="--i:5"/><path d="M-77 844V552a272 272 0 0 1 544 0V844" stroke="#0a9e80" style="--i:6"/><path d="M-102 844V552a297 297 0 0 1 594 0V844" stroke="#b8e657" style="--i:7"/><path d="M-127 844V552a322 322 0 0 1 644 0V844" stroke="#14c2d6" style="--i:8"/><path d="M-152 844V552a347 347 0 0 1 694 0V844" stroke="#1a75e6" style="--i:9"/><path d="M-177 844V552a372 372 0 0 1 744 0V844" stroke="#5a5af0" style="--i:10"/><path d="M-202 844V552a397 397 0 0 1 794 0V844" stroke="#9a45e0" style="--i:11"/><path d="M-227 844V552a422 422 0 0 1 844 0V844" stroke="#db2494" style="--i:12"/><path d="M-252 844V552a447 447 0 0 1 894 0V844" stroke="#8057f0" style="--i:13"/><path d="M-277 844V552a472 472 0 0 1 944 0V844" stroke="#0a9e80" style="--i:14"/><path d="M-302 844V552a497 497 0 0 1 994 0V844" stroke="#b8e657" style="--i:15"/><path d="M-327 844V552a522 522 0 0 1 1044 0V844" stroke="#14c2d6" style="--i:16"/><path d="M-352 844V552a547 547 0 0 1 1094 0V844" stroke="#1a75e6" style="--i:17"/><path d="M-377 844V552a572 572 0 0 1 1144 0V844" stroke="#5a5af0" style="--i:18"/><path d="M-402 844V552a597 597 0 0 1 1194 0V844" stroke="#9a45e0" style="--i:19"/><path d="M-427 844V552a622 622 0 0 1 1244 0V844" stroke="#db2494" style="--i:20"/><path d="M-452 844V552a647 647 0 0 1 1294 0V844" stroke="#8057f0" style="--i:21"/><path d="M-477 844V552a672 672 0 0 1 1344 0V844" stroke="#0a9e80" style="--i:22"/><path d="M-502 844V552a697 697 0 0 1 1394 0V844" stroke="#b8e657" style="--i:23"/></svg><b>רזין</b><span>שיעורי זוהר וקבלה מפי הרב אברהם גיא</span><em>הנושאים למטה</em></div>
     <div class="lower" id="lower">
       <div class="stats"><b id="cnt">0</b> שיעורים · <b id="tc">0</b> נושאים</div>
       <a class="enter" href="#/topics">כניסה לשיעורים</a>
