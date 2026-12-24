@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>רזין · שיעורי זוהר וקבלה</title>
 <meta name="description" content="רזין: שיעורי זוהר וקבלה מפי הרב אברהם גיא, מסודרים לפי נושאים">
-<meta name="theme-color" content="#075b83">
+<meta name="theme-color" content="#087a9c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,18 +27,18 @@
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="preload" href="fonts/noto-serif-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bellefair-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ruhl-he-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Noto Serif Hebrew";font-weight:100 900;font-display:swap;src:url(fonts/noto-serif-hebrew-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Noto Serif Hebrew";font-weight:100 900;font-display:swap;src:url(fonts/noto-serif-hebrew-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Assistant;font-weight:200 800;font-display:swap;src:url(fonts/assistant-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Assistant;font-weight:200 800;font-display:swap;src:url(fonts/assistant-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Bellefair;font-weight:400;font-display:swap;src:url(fonts/bellefair-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Ruhl;font-weight:900;font-display:swap;src:url(fonts/ruhl-he-900.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 
 :root{
   --bg:#ffffff;--bg2:#f1f8fb;--panel:#ffffff;--line:rgba(7,82,115,.15);--line2:rgba(7,82,115,.36);
   --copper:#0a7aa6;--copper2:#075273;--sage:#2f6f8f;--bone:#06263a;--mute:#41667d;
-  --paper:#fff;--tcm:100%;--barbg:rgba(255,255,255,.96);--onc:#fff;--mixc:#000;--serif:"Noto Serif Hebrew",serif;--sans:Assistant,system-ui,sans-serif;--logo:Bellefair,"Noto Serif Hebrew",serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --paper:#fff;--tcm:100%;--barbg:rgba(255,255,255,.96);--onc:#fff;--mixc:#000;--serif:"Noto Serif Hebrew",serif;--sans:Assistant,system-ui,sans-serif;--logo:Ruhl,"Noto Serif Hebrew",serif;--ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:4.8rem;-webkit-text-size-adjust:100%}
@@ -412,6 +412,81 @@ html .bar .chip{padding:.35rem .45rem;font-size:.86rem}
  .ph{padding-inline:1rem}
 }
 @media(max-width:560px){.gl div{grid-template-columns:5.2rem 1fr}}
+
+/* ===== surreal gates + swiss order ===== */
+h1,h2,.card h3,.ph h1,.lh h1,.snum{font-family:var(--logo)}
+.hero{background:#087a9c}.stage{--u:min(100vw/390,100svh/844);--cx:50%;background:#087a9c}
+.nogl #tunnel{display:block}.nogl .stage{background:#087a9c}.archf{display:none!important}
+.titleblock::before,.lower::before{display:none}
+.titleblock{top:calc(var(--u)*46)}
+h1,.titleblock h1{font-weight:900;font-size:calc(var(--u)*176);line-height:.92;letter-spacing:-.02em;margin:0;text-shadow:none}
+.tag,.stats,.stats b,.verse p{text-shadow:none}
+.tag{font-size:calc(var(--u)*18);line-height:1.45;margin-top:calc(var(--u)*12)}
+.door{position:absolute;left:50%;bottom:0;width:calc(var(--u)*250);height:calc(var(--u)*480);margin-left:calc(var(--u)*-125);border-radius:999px 999px 0 0;background:url(img/art/gate.webp) 50% 40%/cover;transform-origin:50% 62%;will-change:transform}
+.walk{position:absolute;bottom:calc(var(--w)*-.125);left:calc(50% + var(--w)*.125);--w:max(var(--u)*560,34vw);width:0;height:calc(var(--w)*.7337);will-change:transform;transform-origin:0 100%;pointer-events:none}
+.walk i{position:absolute;bottom:0;width:calc(var(--w) + 1px);height:100%;left:calc(var(--w)*-.5);background:url(img/art/figures.webp) 0 0/100% 100%}
+.walk i:nth-child(1){transform:translateX(-100%) scaleX(-1)}.walk i:nth-child(3){transform:translateX(100%) scaleX(-1)}
+.lower{bottom:calc(var(--u)*24);padding:0 24px}
+.stats{display:none}
+.enter{display:block;max-width:22rem;margin:0 auto;background:#fff;color:#06263a!important;box-shadow:none;font-family:var(--sans);font-size:1.2rem;padding:.85rem 1rem}
+.enter:hover{background:#ffdf3d;transform:none}
+.htheme,.htheme:hover{background:#06263a;backdrop-filter:none}
+.arrive b{font-weight:900;color:var(--bone)}.arrive em{color:var(--bone)}
+.brand{font-weight:900}
+.archdeco,.kick3,.strip,.sec h2::after,.sec h2::before{display:none!important}
+#topics.sec{padding-top:3rem}
+#topics.sec>h2{font-size:clamp(3.2rem,9vw,6rem);letter-spacing:-.02em}
+.sec .lead{color:var(--bone)}
+/* topics: a door for each */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:2.6rem calc(50% - min(50vw,46rem)) 0;border:0}
+.card,html[data-theme=dark] .card{--k:var(--c);display:grid;grid-template-columns:minmax(0,1fr) 41%;grid-template-rows:auto auto 1fr auto;gap:0 1rem;height:21rem;margin:0;padding:0;padding-inline-start:1.5rem;background:var(--c);color:#fff;border:0;overflow:hidden}
+.card:hover,html[data-theme=dark] .card:hover{background:var(--c);padding:0;padding-inline-start:1.5rem}
+.card::after,.card::before,.card:hover::after{display:none}
+.card .n,.card h3,.card:hover h3,.card p,.card .ft,.card .ft span+span{color:#fff;font-size:inherit}
+.card .n{grid-column:1;font-family:var(--logo);font-size:5.6rem;line-height:.9;margin-top:1.1rem}
+.card h3{grid-column:1;font-weight:900;font-size:1.95rem;line-height:1.02;margin-top:.5rem}
+.card p{grid-column:1;font-size:.95rem;line-height:1.45;margin-top:.6rem;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;align-self:start}
+.card .ft{grid-column:1;text-align:start;font-size:1rem;font-weight:600;padding-bottom:1.1rem;white-space:normal}
+.card .ft span+span{display:none}.card .ft span+span.dn{display:block;font-weight:400;font-size:.9rem}
+.card .gate{grid-column:2;grid-row:1/-1;align-self:end;height:17.6rem;margin-inline-end:1.2rem;transition:height .45s var(--ease)}
+.gate{display:block;border-radius:999px 999px 0 0;background-size:cover;background-position:50% 40%}
+@media(hover:hover){.card:hover .gate{height:19.4rem}}
+.card .bar2{display:block;position:absolute;z-index:2;inset:auto 0 0 0;height:6px;margin:0;background:none}.card .bar2 i{background:#ffdf3d}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.grid{grid-template-columns:minmax(0,1fr)}
+.card,html[data-theme=dark] .card,.card:hover{height:auto;min-height:9rem;grid-template-columns:3.6rem minmax(0,1fr) 5.6rem;grid-template-rows:auto 1fr;gap:0 .7rem;padding-inline-start:1.1rem!important}
+.card .n{grid-column:1;grid-row:1/3;font-size:4.6rem;margin-top:1.5rem}.card h3{grid-column:2;font-size:1.85rem;margin-top:1.25rem}.card p{display:none}.card .ft{grid-column:2;grid-row:2;padding:.4rem 0 1rem}
+.card .gate{grid-column:3;grid-row:1/3;height:7.9rem;margin-inline-end:.8rem}}
+/* topic + lesson headers */
+.ph,article.lh{background:none;border:0;margin:0;padding:0}
+.ph{position:relative;isolation:isolate;overflow:visible;color:#fff;padding:2.2rem 0 2.4rem;margin-bottom:1.6rem;min-height:21rem;padding-inline-end:min(38%,20rem)}
+.ph::before,.lhero::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--solid,#087a9c)}
+.ph h1,.ph p,.ph .by,.ph .meta,.ph .prg{color:#fff}
+.ph h1{font-size:clamp(2.7rem,7vw,5.4rem);line-height:.98}
+.ph .snum{display:none}
+.ph>.gate{position:absolute!important;inset-inline-end:0;bottom:0;width:min(32%,14.5rem);aspect-ratio:.7;max-height:94%}
+.ph .btn{background:#fff;color:#06263a;font-family:var(--sans);font-weight:700}.ph .btn:hover{background:#ffdf3d}
+.ph .prg i{background:rgba(255,255,255,.35)}.ph .prg i b{background:#ffdf3d}
+.lhero{position:relative;isolation:isolate;height:19rem;margin-bottom:2rem;color:#fff;overflow:visible}
+.lhero em{position:absolute;inset-inline-start:0;bottom:-.02em;font:900 17rem/.86 var(--logo)}
+.lhero .gate{position:absolute;inset-inline-end:clamp(0px,4vw,3rem);bottom:0;width:12.2rem;height:17.4rem}
+body.app main{padding-top:3.35rem}
+.crumb{margin:0;padding:1rem 0;position:relative;z-index:2}
+.lh h1{font-size:clamp(2.6rem,5.4vw,4.2rem);line-height:1}
+.lh .kick2{font-size:1rem;letter-spacing:0;font-weight:700}
+.by,.kick2{letter-spacing:0}
+.pcard{border-top:3px solid var(--bone);border-bottom:3px solid var(--bone)}
+.sumbox h2{font-family:var(--logo);font-size:2.1rem}.sumbox h2::after{display:none}
+.li .no{color:var(--copper)}
+.arm,.cont,.soonbox{border:0}
+.cont{background:#ffdf3d;color:#06263a}.cont:hover{background:#ffe978}.cont small,.cont .ic{color:#06263a;border-color:#06263a}
+footer::before{background:url(img/art/gate.webp) 50% 40%/cover;border:0;opacity:1;width:4.4rem;height:6.2rem}
+.side a.cur{box-shadow:none}
+@media(max-width:820px){body.app main{padding-top:0}.lhero{height:12.5rem;margin-bottom:1.4rem}.lhero em{font-size:12rem}.lhero .gate{width:7.8rem;height:11.2rem;inset-inline-end:.4rem}
+.ph{padding:1.6rem 0 1.8rem;padding-inline-end:39%;min-height:17rem}.ph>.gate{width:35%}.ph h1{font-size:clamp(2.3rem,10.5vw,4rem)}
+.ph .acts .meta{flex-basis:100%}article.lh{padding:0}}
+html[data-theme=dark] .enter,html[data-theme=dark] .ph .btn{color:#06263a}
+@media(prefers-reduced-motion:no-preference){html:not([data-calm="1"]) .walk i{animation:glow 5s ease-in-out infinite alternate}@keyframes glow{from{filter:brightness(.97)}to{filter:brightness(1.09)}}}
 </style>
 <script>
 (() => {
@@ -435,11 +510,10 @@ html .bar .chip{padding:.35rem .45rem;font-size:.86rem}
   <div class="stage">
     <button class="thm htheme" data-dp aria-label="תצוגה ונגישות"><span class="aa">Aa</span></button>
     <canvas id="tunnel" aria-hidden="true"></canvas>
-    <i class="archf a"></i><i class="archf b"></i><i class="archf c"></i>
+    <div class="door" id="door" aria-hidden="true"></div><div class="walk" id="walk" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="titleblock" id="titleblock">
-      <div class="kick">שיעורי זוהר וקבלה</div>
-      <h1>רזין</h1>
-      <p class="tag">שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא,<br>מסודרים לפי נושאים</p>
+            <h1>רזין</h1>
+      <p class="tag">שיעורי זוהר וקבלה מפי הרב אברהם גיא</p>
     </div>
     <div class="arrive" id="arrive"><b>רזין</b><span>שיעורי זוהר וקבלה מפי הרב אברהם גיא</span><em>הנושאים למטה</em></div>
     <div class="lower" id="lower">
@@ -471,7 +545,7 @@ const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 
 /* ================= theme ================= */
 const getTheme=()=>{try{const t=localStorage.getItem('razin-theme');if(t)return t}catch(e){}return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
-function applyTheme(t){document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#06151e':'#075b83'}
+function applyTheme(t){document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#06151e':'#087a9c'}
 applyTheme(getTheme());
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -504,7 +578,9 @@ const SUM={
  "שאו מרום עיניכם":"שלושה שיעורים על מאמר ״שאו מרום עיניכם״ מההתחלה ועד הסיום.",
  "דרושי חגים":"דרושים לחגים: ראש השנה, יום הכיפורים וחנוכה."
 };
-const TC={"זוהר נח":"#0a74a0","הקדמת הזוהר":"#3f4fb5","זוהר בראשית":"#07796b","שער מ\"ן ומ\"ד":"#1a5aa6","רמזים למצוות התורה":"#04798c","מעלות התורה וסיפורי רשב\"י":"#4d5fa0","שאו מרום עיניכם":"#0f66c2","דרושי חגים":"#0d7a62"};
+const TC={"הקדמת הזוהר":"#4b3fbf","זוהר בראשית":"#007565","שער מ\"ן ומ\"ד":"#1557b0","רמזים למצוות התורה":"#a3246f","מעלות התורה וסיפורי רשב\"י":"#6b2fa0","שאו מרום עיניכם":"#0b6e93","דרושי חגים":"#96163f","פנימיות וחיצוניות":"#37474f","זוהר נח":"#123f7a"};
+/* ציור לכל נושא, לפי סדר ORDER */
+const ART=t=>{const i=ORDER.indexOf(t);return i<0?"img/art/about.webp":"img/art/t"+i+".webp"};
 const col=t=>TC[t]||'#0a7aa6';
 const THM='<svg viewBox="0 0 24 24"><g class="moon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></g><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
 const HEB=['א','ב','ג','ד','ה','ו','ז','ח','ט','י'];
@@ -661,7 +737,7 @@ function home(scrollTo){
  const last=ST.last&&BYID[ST.last];
  view.innerHTML=`<section class="sec hd" id="topics"><i class="archdeco big"></i><div class="kick3">ספריית השיעורים</div><h2>הנושאים</h2><p class="lead">שיעורי זוהר וקבלה מפי הרב אברהם גיא. בחרו נושא ותיכנסו אליו. בכל שיעור תמצאו הקלטה, וסיכום של מה שנאמר בו.</p>
  ${last?`<a class="cont" href="#/l/${last.id}"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><div><small>להמשיך מאיפה שעצרתם</small><b>${esc(last.title)}</b></div></a>`:''}
- <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}" style="--copper:color-mix(in srgb,${col(t)} var(--tcm),#fff)"><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span>${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
+ <div class="grid">${T.map((t,i)=>{const its=ITEMS.filter(x=>x.topic===t);const dn=its.filter(x=>ST.done[x.id]).length;return `<a class="card" href="#/t/${i}" style="--c:${col(t)}"><span class="gate" style="background-image:url(${ART(t)})"></span><span class="n">${HEB[i]||i+1}</span><h3>${esc(t)}</h3><p>${esc(SUM[t]||'')}</p><div class="ft"><span>${its.length} ${its.length===1?'שיעור':'שיעורים'}</span><span class="${dn?'dn':''}">${dn?'שמעתם '+dn+' מתוך '+its.length:'לכניסה ←'}</span></div>${dn?`<div class="bar2"><i style="width:${dn/its.length*100}%"></i></div>`:''}</a>`}).join('')}</div></section>`;
  if(scrollTo)requestAnimationFrame(()=>$('#topics').scrollIntoView({behavior:RM?'auto':'smooth'}));
 }
 function topicPage(i){
@@ -669,7 +745,7 @@ function topicPage(i){
  const its=ITEMS.filter(x=>x.topic===t);let k=0;
  const nxt=its.find(x=>x.audio&&AV[x.id]!==false&&!ST.done[x.id]);const first=nxt||its.find(x=>x.audio);const dn=its.filter(x=>ST.done[x.id]).length;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/topics">נושאים</a><span>/</span>${esc(t)}</div>
- <div class="ph"><i class="archdeco"></i><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="by">שיעורים מפי הרב אברהם גיא</div><div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
+ <div class="ph"><i class="gate" style="background-image:url(${ART(t)})"></i><div class="snum">${HEB[i]||i+1}</div><h1>${esc(t)}</h1><p>${esc(SUM[t]||'')}</p>${dn?`<div class="prg">שמעתם ${dn} מתוך ${its.length} שיעורים<i><b style="width:${dn/its.length*100}%"></b></i></div>`:''}<div class="by">שיעורים מפי הרב אברהם גיא</div><div class="acts"><span class="meta">${its.length} ${its.length===1?'שיעור':'שיעורים'}</span>${first?`<a class="btn" href="#/l/${first.id}" data-autoplay="${first.id}"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>${nxt&&dn?'המשיכו מהשיעור הבא':'התחילו ללמוד'}</a>`:''}</div></div>
  <div class="lst">${its.map(x=>rowHTML(x,x.kind==='p'?0:++k)).join('')}</div>`;
  paintAvail();
 }
@@ -679,7 +755,8 @@ function lessonPage(id){
  const prev=s[i-1],next=s[i+1];
  const lessons=s.filter(x=>x.kind!=='p');const num=it.kind==='p'?'':lessons.indexOf(it)+1;
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/t/${ti}">${esc(it.topic)}</a><span>/</span>${esc(it.title)}</div>
- <div class="lw"><article class="lh"><i class="archdeco"></i><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><div class="by">מפי הרב אברהם גיא</div><h1>${esc(it.title)}</h1>
+ <div class="lhero" aria-hidden="true"><em>${HEB[ti]||ti+1}</em><i class="gate" style="background-image:url(${ART(it.topic)})"></i></div>
+ <div class="lw"><article class="lh"><div class="kick2">${it.kind==='p'?'קטע זוהר · '+esc(it.ref||''):'שיעור '+num+' מתוך '+lessons.length+' · '+esc(it.topic)}</div><div class="by">מפי הרב אברהם גיא</div><h1>${esc(it.title)}</h1>
  ${it.audio?`<div class="pcard" data-id="${it.id}"><div class="ctl"><button class="pbtn" data-pb="${it.id}" aria-label="נגן או השהה">${SVG_PL}</button><button class="skip" data-skip="-15">-15s</button><button class="skip" data-skip="15">+15s</button><button class="skip rate" id="rate" title="מהירות">${rate}×</button></div><div class="seek"><time data-cur="${it.id}">0:00</time><input class="rg" data-rg="${it.id}" type="range" min="0" max="1000" value="0" aria-label="מיקום בהקלטה"><time data-tot="${it.id}">${ST.dur[it.id]?fmt(ST.dur[it.id]):'0:00'}</time></div><div class="pmsg"></div><div class="xtra"><button class="mark${ST.done[it.id]?' on':''}" id="mark">${ST.done[it.id]?'✓ שמעתי':'סמנו כשמעתי'}</button><button class="mark" id="sleep">טיימר שינה</button>${it.kind==='l'?'<button class="mark" id="share">שיתוף</button>':''}</div></div>`:''}
  ${it.kind==='p'&&it.text?`<div class="arm">${esc(it.text)}</div>`:''}
  <section class="sumbox"><h2>מה נאמר בשיעור</h2>${sumHTML(it)}</section>
@@ -711,7 +788,7 @@ function searchPage(){
 function tl(name,label){const i=T.indexOf(name);return i<0?esc(label||name):`<a href="#/t/${i}">${esc(label||name)}</a>`}
 function aboutPage(){
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span>אודות</div>
- <div class="ph"><i class="archdeco"></i><div class="kick3">אודות האתר</div><h1>רזין</h1><p>ארכיון נוח של שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא. לכל שיעור יש הקלטה וסיכום של מה שנאמר בו, והכול מסודר לפי נושאים.</p></div>
+ <div class="ph"><i class="gate" style="background-image:url(img/art/about.webp)"></i><h1>רזין</h1><p>ארכיון נוח של שיעורי זוהר ודרושי האר״י מפי הרב אברהם גיא. לכל שיעור יש הקלטה וסיכום של מה שנאמר בו, והכול מסודר לפי נושאים.</p></div>
  <div class="prose abt">
  <h3>איפה מתקיימים השיעורים</h3>
  <p>שיעורי זוהר וקבלה מתקיימים בבית הכנסת ״בני דוד״, ברחוב ידידיה פרנקל 66, תל אביב.</p>
@@ -730,7 +807,7 @@ function aboutPage(){
 function glossPage(){
  const ks=Object.keys(GL).sort((a,b)=>a.localeCompare(b,'he'));
  view.innerHTML=`<div class="crumb"><a href="#/">רזין</a><span>/</span><a href="#/about">אודות</a><span>/</span>מילון מונחים</div>
- <div class="ph"><i class="archdeco"></i><div class="kick3">מילון</div><h1>מונחים וראשי תיבות</h1><p>הסברים קצרים למונחים שחוזרים בשיעורים ובסיכומים.</p></div>
+ <div class="ph"><i class="gate" style="background-image:url(img/art/gloss.webp)"></i><h1>מונחים וראשי תיבות</h1><p>הסברים קצרים למונחים שחוזרים בשיעורים ובסיכומים.</p></div>
  <div class="gl">${ks.map(k=>`<div><b>${esc(k)}</b><span>${esc(GL[k])}</span></div>`).join('')}</div>`;
 }
 function notFound(){view.innerHTML='<div class="empty">לא מצאנו את הדף הזה. <a href="#/" style="color:var(--copper2)">חזרה לדף הראשי</a></div>'}
@@ -740,7 +817,7 @@ function route(){
  const h=location.hash.replace(/^#\/?/,'');const [a,b]=h.split('/');
  const isHome=!a;
  document.body.classList.toggle('app',!isHome);
- {const tp=a==='t'?T[+b]:a==='l'&&BYID[decodeURIComponent(b||'')]?BYID[decodeURIComponent(b||'')].topic:null;const c=tp?col(tp):'';view.style.setProperty('--copper',c?'color-mix(in srgb,'+c+' var(--tcm),#fff)':'');view.style.setProperty('--copper2',c?'color-mix(in srgb,'+c+' 70%,var(--mixc))':'');if(!c){view.style.removeProperty('--copper');view.style.removeProperty('--copper2')}}
+ {const tp=a==='t'?T[+b]:a==='l'&&BYID[decodeURIComponent(b||'')]?BYID[decodeURIComponent(b||'')].topic:null;const c=tp?col(tp):'';view.style.setProperty('--copper',c?'color-mix(in srgb,'+c+' var(--tcm),#fff)':'');view.style.setProperty('--copper2',c?'color-mix(in srgb,'+c+' 70%,var(--mixc))':'');view.style.setProperty('--solid',c||'#087a9c');if(!c){view.style.removeProperty('--copper');view.style.removeProperty('--copper2')}}
  document.querySelectorAll('#tabs a').forEach(t=>t.classList.toggle('on',t.dataset.t===(a||'home')||(t.dataset.t==='topics'&&(a==='t'||a==='l'))));
  $('#tcont').hidden=!(ST.last&&BYID[ST.last]);
  $('#bar').classList.toggle('on',!isHome||document.body.dataset.past==='1');
@@ -786,7 +863,7 @@ Promise.all([
 }).catch(e=>{console.error(e);view.innerHTML='<div class="empty">לא הצלחנו לטעון את השיעורים. נסו לרענן.</div>'});
 
 /* ================= hero ================= */
-const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),arv=$('#arrive');
+const hero=$('#top'),bar=$('#bar'),tb=$('#titleblock'),lower=$('#lower'),arv=$('#arrive'),door=$('#door'),walk=$('#walk');
 let target=0,P=0;
 function readScroll(){
   if(document.body.classList.contains('app')){target=0;document.body.classList.remove('hero-top');return}
@@ -802,85 +879,35 @@ function ui(p){
   tb.style.opacity=f;tb.style.transform=`translateY(${(-50*(1-f)).toFixed(1)}px) scale(${(1+.1*(1-f)).toFixed(3)})`;
   lower.style.opacity=1-smooth(.02,.14,p);
   arv.style.opacity=smooth(.8,.92,p);
+  const e=smooth(0,.85,p),z=1+e*e*5;
+  door.style.transform=`scale(${z.toFixed(3)})`;door.style.opacity=1-smooth(.62,.82,p);
+  walk.style.transform=`translateY(${(e*70).toFixed(1)}%) scale(${(1+e*.9).toFixed(3)})`;walk.style.opacity=1-smooth(.45,.7,p);
 }
 const cv=$('#tunnel');
-const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
-const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const FS=`precision highp float;
-uniform vec2 uRes,uM;uniform float uT,uP;uniform vec3 uBg;
-float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float sdBox(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
-float sdArch(vec2 p){p.x=abs(p.x);return min(sdBox(p-vec2(0.,.9),vec2(1.,.9)),length(p-vec2(0.,1.8))-1.);}
-vec3 pal(float t){return .5+.5*cos(6.2831*(t+vec3(.55,.70,.85)));}
-void main(){
-  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
-  float asp=uRes.x/uRes.y;
-  float zoom=asp<.9?2.7:1.75;
-  vec2 cam=uM*vec2(.22,.1);
-  float T=uT;
-  uv+=vec2(sin(uv.y*5.+T*.35)+sin(uv.y*11.-T*.5)*.4,cos(uv.x*4.+T*.3)+cos(uv.x*9.+T*.45)*.4)*.011;
-  float rr=length(uv*vec2(1.,1.05)-vec2(0.,.03));
-  float travel=uP*6.+T*.03;
-  float base=fract(travel);
-  vec3 col=pal(rr*1.6-T*.03+travel*.1)*.8+.1;
-  col=mix(col,vec3(1.,.96,.82),exp(-rr*6.5));
-  col+=pal(rr*3.-T*.1)*exp(-pow((rr-.11-.02*sin(T*.7))/.02,2.))*.7;
-  for(int j=0;j<12;j++){
-    float fj=float(j);
-    float z=(12.-fj-base)*.85+.7;
-    vec2 p=uv*zoom*z+cam+vec2(0.,1.);
-    float d=sdArch(p);
-    float aa=zoom*z/uRes.y*1.4;
-    float m=smoothstep(-aa,aa,d);
-    float fog=1.-exp(-(z-.7)*.15);
-    float hue=fj*.13+travel*.13+T*.02;
-    vec3 wc=mix(pal(hue),vec3(.02,.48,.74),.1);wc=clamp((wc-.5)*1.25+.5,0.,1.);
-    float bands=.5+.5*sin(d*15.-T*.7+fj*1.3);
-    vec3 wall=wc*(.62+.38*bands);
-    float st=exp(-pow((d-.30)/(aa*1.4+.016),2.));
-    wall=mix(wall,pal(hue+.42)*.95+.12,st*.75);
-    wall=mix(wall,pal(hue+.2)*.9+.2,exp(-max(d,0.)*3.)*.28);
-    wall=mix(wall,vec3(.9,.95,1.),fog*.22);
-    float fade=smoothstep(.7,1.35,z);
-    col=mix(col,wall,m*fade);
-    float rim=exp(-pow(d/(aa*1.6+.012),2.));
-    col+=(pal(hue+.55)*.8+.35)*rim*fade*(1.-fog*.45)*.85;
-  }
-  col*=1.-.12*dot(uv,uv);
-  col+=(h21(gl_FragCoord.xy+floor(uT*24.))-.5)*.025;
-  col=mix(col,uBg,smoothstep(.8,.98,uP));
-  gl_FragColor=vec4(clamp(col,0.,1.),1.);
-}`;
-function mk(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
-let ok=!!gl,vs,fs;
-if(ok){vs=mk(gl.VERTEX_SHADER,VS);fs=mk(gl.FRAGMENT_SHADER,FS);ok=!!(vs&&fs)}
-if(!ok){document.documentElement.classList.add('nogl');(function f(){P+=(target-P)*.14;ui(P);requestAnimationFrame(f)})()}
-else{
-  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
-  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const U={};['uRes','uT','uP','uM','uBg'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
-  let W=0,H=0;
-  const size=()=>{const d=Math.min(devicePixelRatio||1,1.75);W=Math.round(cv.clientWidth*d);H=Math.round(cv.clientHeight*d);cv.width=W;cv.height=H;gl.viewport(0,0,W,H)};
-  size();addEventListener('resize',size);
-  const M=[0,0],MT=[0,0];
-  addEventListener('pointermove',e=>{MT[0]=e.clientX/innerWidth*2-1;MT[1]=-(e.clientY/innerHeight*2-1)},{passive:true});
-  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
-  const t0=performance.now();let last=-1;
-  const frame=now=>{
-    requestAnimationFrame(frame);
-    P+=(target-P)*(calm()?1:.12);
-    if(Math.abs(target-P)<.0004)P=target;
-    ui(P);
-    if(!vis||document.hidden)return;
-    const dk0=D.dataset.theme==='dark'?1:0,key=P+'|'+dk0+'|'+W+'|'+H;if(calm()&&key===last)return;last=key;
-    M[0]+=(MT[0]-M[0])*.04;M[1]+=(MT[1]-M[1])*.04;
-    gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uT,calm()?3:(now-t0)/1000);gl.uniform1f(U.uP,P);{const dk=document.documentElement.dataset.theme==='dark';gl.uniform3f(U.uBg,dk?.024:1,dk?.082:1,dk?.118:1)}gl.uniform2f(U.uM,calm()?0:M[0],calm()?0:M[1]);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-  };
-  requestAnimationFrame(frame);
+/* שערים שטוחים שנפתחים החוצה מתוך הציור */
+const g=cv.getContext('2d'),BAND=['#087a9c','#066a93','#055f8a','#3f46b0','#6b2fa0','#3f46b0','#055f8a','#066a93'],K=1.24;
+let W=0,H=0,DPR=1,vis=true,last='';
+const size=()=>{DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);last=''};
+size();addEventListener('resize',size);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+function arch(cx,base,w,h){g.beginPath();g.moveTo(cx-w,base);g.lineTo(cx-w,base-h+w);g.arc(cx,base-h+w,w,Math.PI,0);g.lineTo(cx+w,base);g.closePath();g.fill()}
+function draw(tr){
+  const u=Math.min(W/390,H/844),f=tr-Math.floor(tr),n0=Math.floor(tr),N=BAND.length;
+  g.setTransform(DPR,0,0,DPR,0,0);
+  const m=Math.ceil(Math.log(Math.max(W/(125*u),H/(400*u))*1.5)/Math.log(K))+1;
+  g.fillStyle=BAND[(((m-n0)%N)+N)%N];g.fillRect(0,0,W,H);
+  for(let i=m-1;i>=0;i--){const k=Math.pow(K,i+f);g.fillStyle=BAND[(((i-n0)%N)+N)%N];arch(W/2,H,125*u*k,480*u*Math.pow(k,.72))}
+  if(P>.6){g.globalAlpha=smooth(.62,.85,P);g.fillStyle=D.dataset.theme==='dark'?'#06151e':'#fff';g.fillRect(0,0,W,H);g.globalAlpha=1}
 }
+const t0=performance.now();
+(function frame(now){
+  requestAnimationFrame(frame);
+  P+=(target-P)*(calm()?1:.12);if(Math.abs(target-P)<.0004)P=target;
+  if(!vis||document.hidden)return;
+  ui(P);
+  const key=P+'|'+D.dataset.theme+'|'+W+'|'+H;if(calm()&&key===last)return;last=key;
+  draw((calm()?.5:((now||t0)-t0)/1000*.16+.5)+P*4);
+})(t0);
 })();
 </script>
 </body>
