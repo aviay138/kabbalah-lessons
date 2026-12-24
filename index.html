@@ -900,18 +900,21 @@ void main(){
   float T=uT;
   uv+=vec2(sin(uv.y*5.+T*.35)+sin(uv.y*11.-T*.5)*.4,cos(uv.x*4.+T*.3)+cos(uv.x*9.+T*.45)*.4)*.011;
   float rr=length(uv*vec2(1.,1.05)-vec2(0.,.03));
-  const float S=.4;float zf=mix(5.5,.45,uP);
-  float travel=uP*5.05/S+T*.09;
+  const float LK=.2151;float zf=42.*exp(-4.5362*uP);
+  float travel=uP*4.5362/LK+T*.07;
   float base=fract(travel);
   /* הציור שבקצה המנהרה */
   vec2 q=uv*zoom*zf+cam+vec2(0.,1.);
   vec3 col=mix(vec3(.05,.3,.45),texture2D(uI,abs(mod(vec2(q.x*.47+.5,q.y/2.95+.02)+1.,2.)-1.)).rgb,uK);
-  for(int j=0;j<15;j++){
+  for(int j=0;j<24;j++){
     float fj=float(j);
-    float z=zf-(fj+base)*S;if(z<.12)break;
+    float z=zf*exp(-(fj+base)*LK);if(z<.3)break;
     vec2 p=uv*zoom*z+cam+vec2(0.,1.);
     float d=sdArch(p);
     float aa=zoom*z/uRes.y*1.4;
+    /* מדלגים על שער שלא תורם לפיקסל, כדי שירוץ חלק בטלפון */
+    if(d<-aa*6.-.05)continue;
+    float zn=z*.8065;if(zn>.7&&sdArch(uv*zoom*zn+cam+vec2(0.,1.))>zoom*zn/uRes.y*1.4)continue;
     float m=smoothstep(-aa,aa,d);
     float fog=1.-exp(-z*.12);
     float hue=(fj-floor(travel))*.13+T*.02;
@@ -922,10 +925,10 @@ void main(){
     wall=mix(wall,pal(hue+.42)*.95+.12,st*.75);
     wall=mix(wall,pal(hue+.2)*.9+.2,exp(-max(d,0.)*3.)*.28);
     wall=mix(wall,vec3(.9,.95,1.),fog*.22);
-    float fade=smoothstep(.12,.55,z);
+    float fade=smoothstep(.3,.7,z);
     col=mix(col,wall,m*fade);
     float rim=exp(-pow(d/(aa*1.6+.012),2.));
-    col+=(pal(hue+.55)*.8+.35)*rim*fade*(1.-fog*.45)*.85;
+    col+=(pal(hue+.55)*.8+.35)*rim*fade*(1.-fog*.45)*.85*(1.-.75*smoothstep(4.,18.,z));
   }
   col*=1.-.12*dot(uv,uv);
   col*=mix(1.,.5,smoothstep(.04,.34,uv.y)*(1.-smoothstep(.1,.3,uP)));
